@@ -1,0 +1,16 @@
+# Policy DSL v1.1 safe registry-rule proposal projection.
+# Closed intersection with schemas/policy-ir.v1_1.schema.json. Cannot emit
+# shell actions, execution envelopes, credentials, or approval evidence.
+root ::= "{\"schema\":\"wellmanifest.policy/ir/v1.1\",\"dialect\":\"wellmanifest.policy/v1.1\",\"language_version\":\"1.1\",\"document\":{\"name\":" string ",\"version\":1,\"language\":\"EN\",\"mode\":\"STRICT\",\"purpose\":null,\"policy\":\"wellmanifest.registry/policy/v1\"},\"environment\":[],\"bindings\":[],\"blocks\":[],\"rules\":[{\"id\":" stable-id ",\"type\":" rule-type ",\"condition\":" condition ",\"actions\":[" safe-action "],\"forbidden\":[],\"assertions\":[],\"next\":[]}],\"assertions\":[],\"states\":[],\"transitions\":[]}"
+rule-type ::= "\"REQUIRED\"" | "\"FORBIDDEN\""
+condition ::= "{\"node\":\"binary\",\"operator\":" match-op ",\"left\":{\"node\":\"symbol\",\"name\":" symbol "},\"right\":{\"node\":\"literal\",\"value\":" scalar "}}"
+match-op ::= "\"=\"" | "\"!=\"" | "\"STARTS_WITH\"" | "\"ENDS_WITH\"" | "\"GLOB\""
+safe-action ::= "{\"kind\":\"action\",\"opcode\":" safe-opcode ",\"payload\":" named-target ",\"guard\":null}"
+safe-opcode ::= "\"INCLUDE\"" | "\"REQUIRE\"" | "\"ALLOW\"" | "\"RECORD\"" | "\"VALIDATE\"" | "\"NORMALIZE_EFFECTS\""
+named-target ::= "{\"node\":\"binary\",\"operator\":\"=\",\"left\":{\"node\":\"symbol\",\"name\":\"TARGET\"},\"right\":{\"node\":\"symbol\",\"name\":" stable-id "}}"
+stable-id ::= "\"" [A-Z] [A-Z0-9_-]* "\""
+symbol ::= "\"" [A-Za-z_] [A-Za-z0-9_.:/-]* "\""
+scalar ::= string | "true" | "false" | integer
+integer ::= "0" | "-"? [1-9] [0-9]*
+string ::= "\"" chars "\""
+chars ::= ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))*

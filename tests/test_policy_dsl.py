@@ -273,6 +273,61 @@ NEXT REJECTED
         )
         self.assertGreaterEqual(report["stats"]["estimated_lines_saved"], 8)
 
+    def test_v1_1_registry_fixture_parses_to_closed_v1_1_ir(self):
+        ir = CHECK.parse((ROOT / "examples/valid/registry-v1_1.policy").read_text(encoding="utf-8"))
+        self.assertEqual("wellmanifest.policy/ir/v1.1", ir["schema"])
+        self.assertEqual("wellmanifest.policy/v1.1", ir["dialect"])
+        self.assertEqual("1.1", ir["language_version"])
+        self.assertEqual(8, len(ir["blocks"]))
+        sources = [b for b in ir["blocks"] if b["kind"] == "SOURCE"]
+        projections = [b for b in ir["blocks"] if b["kind"] == "PROJECTION"]
+        self.assertEqual(4, len(sources))
+        self.assertEqual(4, len(projections))
+
+        schema_v1_1 = json.loads((ROOT / "schemas/policy-ir.v1_1.schema.json").read_text(encoding="utf-8"))
+        self.assertTrue(CHECK.schema_is_closed(schema_v1_1))
+        CHECK.validate_ir(ir)
+
+        uri_rule = next(r for r in ir["rules"] if r["id"] == "REG-URI-001")
+        include_action = next(a for a in uri_rule["actions"] if a["opcode"] == "INCLUDE")
+        named = CHECK.extract_named_args(include_action)
+        self.assertEqual({"TARGET", "TAG"}, set(named))
+        self.assertEqual({"node": "symbol", "name": "MCP_V1"}, named["TARGET"])
+
+        mutate_rule = next(r for r in ir["rules"] if r["id"] == "REG-POA-MUTATE-001")
+        req_action = next(a for a in mutate_rule["actions"] if a["opcode"] == "REQUIRE")
+        self.assertEqual({}, CHECK.extract_named_args(req_action))
+
+    def test_v1_1_invalid_fixtures_and_strict_v1_isolation(self):
+        cases = {
+            "empty-block.policy": "POLICY-SEMANTIC-001",
+            "unknown-builtin-call.policy": "POLICY-SYNTAX-001",
+            "duplicate-block-id.policy": "POLICY-SEMANTIC-001",
+        }
+        for name, code in cases.items():
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(CHECK.PolicyError, code):
+                    CHECK.parse((ROOT / "examples/invalid" / name).read_text(encoding="utf-8"))
+
+        with self.assertRaisesRegex(CHECK.PolicyError, "POLICY-SEMANTIC-001"):
+            CHECK.parse(
+                "DOCUMENT DUP_NAMED\nVERSION 1\nMODE STRICT\nRULE R-1\nWHEN X = 1\nDO INCLUDE TARGET = A TARGET = B\n"
+            )
+        with self.assertRaisesRegex(CHECK.PolicyError, "POLICY-SEMANTIC-001"):
+            CHECK.parse(
+                "DOCUMENT BAD_TYPE\nVERSION 1\nMODE STRICT\nSOURCE S1\n  X : DICT = 1\nEND\n"
+            )
+
+        ir_v1 = CHECK.parse((ROOT / "examples/valid/contributing.policy").read_text(encoding="utf-8"))
+        ir_v1["assertions"].append({"node": "null"})
+        with self.assertRaisesRegex(CHECK.PolicyError, "null literal requires Policy IR v1.1"):
+            CHECK.validate_ir(ir_v1)
+
+        ir_v1_call = CHECK.parse((ROOT / "examples/valid/contributing.policy").read_text(encoding="utf-8"))
+        ir_v1_call["assertions"].append({"node": "call", "function": "COUNT", "args": [{"node": "symbol", "name": "X"}]})
+        with self.assertRaisesRegex(CHECK.PolicyError, "call expression requires Policy IR v1.1"):
+            CHECK.validate_ir(ir_v1_call)
+
 
 if __name__ == "__main__":
     unittest.main()

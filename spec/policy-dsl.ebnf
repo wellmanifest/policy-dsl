@@ -1,7 +1,7 @@
-(* Policy DSL 1 canonical grammar. Semantic constraints are normative in
+(* Policy DSL 1 / 1.1 canonical grammar. Semantic constraints are normative in
    POLICY_DSL.md. UTF-8 and LF are required. *)
 
-document       = metadata, { declaration | binding | state | states | transition | template | scope | rule } ;
+document       = metadata, { declaration | binding | state | states | transition | template | scope | block | rule | assert } ;
 metadata       = "DOCUMENT", symbol, EOL,
                  "VERSION", integer, EOL,
                  [ "LANGUAGE", symbol, EOL ],
@@ -16,6 +16,7 @@ variable       = "VARIABLE", symbol, "TYPE", scalar-type, "FROM", "ENV",
 secret         = "SECRET", symbol, "TYPE", scalar-type, "FROM", "ENV",
                  "REQUIRED", "REDACT", EOL ;
 scalar-type    = "STRING" | "INTEGER" | "NUMBER" | "BOOLEAN" | "URL" | "PATH" ;
+field-type     = scalar-type | "LIST" ;
 
 binding        = symbol, ("=", expression | "IN", list), EOL ;
 state          = "STATE", symbol, EOL ;
@@ -24,12 +25,18 @@ state-list     = "[", symbol, { ",", symbol }, "]" ;
 transition     = "TRANSITION", ( symbol | state-list ), "->", symbol,
                  [ "WHEN", condition ], EOL ;
 
+block          = block-kind, stable-id, EOL,
+                 block-field, { block-field },
+                 "END", EOL ;
+block-kind     = "SOURCE" | "PROJECTION" | "PROFILE" | "DEFAULTS" ;
+block-field    = symbol, [ ":", field-type ], "=", expression, EOL ;
+
 template       = "TEMPLATE", stable-id, EOL,
                  { do | forbid | assert },
                  [ next ],
                  "END", EOL ;
 scope          = "SCOPE", "WHEN", condition, EOL,
-                 { rule | transition },
+                 { rule | transition | scope },
                  "END", EOL ;
 
 rule           = "RULE", stable-id, [ "TYPE", rule-type ], EOL,
@@ -44,7 +51,8 @@ next           = "NEXT", next-branch, { "OR", next-branch }, EOL ;
 next-branch    = symbol, [ "WHEN", condition ] ;
 
 action         = opcode, [ action-payload ], [ "WHEN", condition ] ;
-action-payload = expression, { expression } ;
+action-payload = ( named-arg | expression ), { named-arg | expression } ;
+named-arg      = symbol, "=", expression ;
 opcode         = symbol ;
 
 condition      = expression, { expression } ;
@@ -52,16 +60,18 @@ condition      = expression, { expression } ;
 expression     = or-expression ;
 or-expression = and-expression, { "OR", and-expression } ;
 and-expression = membership-expression, { "AND", membership-expression } ;
-membership-expression = equality-expression, { "IN", equality-expression } ;
+membership-expression = equality-expression, { ("IN" | "STARTS_WITH" | "ENDS_WITH" | "GLOB" | "SUBSET"), equality-expression } ;
 equality-expression = order-expression, { ("=" | "!=") , order-expression } ;
 order-expression = add-expression, { ("<" | "<=" | ">" | ">=") , add-expression } ;
 add-expression = multiply-expression, { ("+" | "-") , multiply-expression } ;
 multiply-expression = unary-expression, { ("*" | "/" | "%") , unary-expression } ;
 unary-expression = { "NOT" | "-" }, primary ;
-primary        = literal | symbol | placeholder | list | group ;
+primary        = literal | call | symbol | placeholder | list | group ;
+call           = builtin-fn, "(", expression, { ",", expression }, ")" ;
+builtin-fn     = "COUNT" | "UNIQUE" | "HAS_FIELDS" | "ALL_HAVE" | "LEN" ;
 list           = "[", [ expression, { ",", expression } ], "]" ;
 group          = "(", expression, { [ "," ], expression }, ")" ;
-literal        = string | integer | number | "TRUE" | "FALSE" | "true" | "false" ;
+literal        = string | integer | number | "TRUE" | "FALSE" | "true" | "false" | "NULL" | "null" ;
 
 stable-id      = upper, { upper | digit | "-" | "_" } ;
 symbol         = letter, { letter | digit | "_" | "." | ":" | "/" | "-" } ;
