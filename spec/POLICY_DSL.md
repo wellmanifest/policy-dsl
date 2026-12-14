@@ -140,6 +140,33 @@ compile-time desugaring constructs:
    rule declares its own explicit `NEXT`. Referencing an undeclared or duplicate
    template MUST fail with `POLICY-SEMANTIC-001`.
 
+### 3.4 Backward-compatible v1.1 extensions (declarative blocks and registry operators)
+
+Documents that use only v1 constructs continue to emit the closed
+`wellmanifest.policy/ir/v1` contract (`schemas/policy-ir.schema.json`) without
+any structural change. When a document uses any v1.1 construct below, the
+parser emits the closed `wellmanifest.policy/ir/v1.1` contract
+(`schemas/policy-ir.v1_1.schema.json`):
+
+1. **Typed declarative blocks (`SOURCE`, `PROJECTION`, `PROFILE`, `DEFAULTS ... END`)**:
+   declare structured source/target configurations using `KEY [: TYPE] = expr`
+   fields inside `... END` delimiters (avoiding `{PLACEHOLDER}` collisions).
+   Empty blocks, duplicate `(kind, id)` pairs, duplicate field names within a
+   block, and unknown field types MUST fail closed (`POLICY-SYNTAX-001` /
+   `POLICY-SEMANTIC-001`).
+2. **Named directive arguments**: `DO` and `FORBID` clauses MAY pass
+   `KEY = expr` pairs (e.g., `DO INCLUDE TARGET = POA_MENU_V1 APPROVAL = "none"`),
+   represented as `binary` `=` nodes inside the directive payload. Repeating the
+   same bare uppercase key within a single directive MUST fail with
+   `POLICY-SEMANTIC-001`.
+3. **`NULL` literal and deterministic match operators**: `NULL` / `null` maps to
+   `{"node": "null"}`. Precedence tier 2 adds `STARTS_WITH`, `ENDS_WITH`,
+   `GLOB`, and `SUBSET` (non-backtracking string prefix/suffix/glob and list
+   subset checks — never arbitrary regexes or `eval`).
+4. **Closed pure built-in functions (`COUNT`, `UNIQUE`, `HAS_FIELDS`, `ALL_HAVE`, `LEN`)**:
+   map to `{"node": "call", "function": <name>, "args": [...]}` with 1..8
+   arguments. Any undeclared function call MUST fail with `POLICY-SYNTAX-001`.
+
 ## 4. Expressions
 
 The portable scalar types are string, integer, number and boolean. Symbols and

@@ -43,12 +43,12 @@
     {
       "path": "spec/POLICY_DSL.md",
       "role": "normative-source",
-      "digest": "sha256:c02c3550eac3967f5ecb37bd200240dd035f6696534585190afeb7d687e73320"
+      "digest": "sha256:299023a3dd5adb25a01f1f8f4a75ff71bb5afe070a08b2bf7614e04156d472e2"
     },
     {
       "path": "spec/policy-dsl.ebnf",
       "role": "normative-source",
-      "digest": "sha256:9568fb3271933e595b8b559865cd66a1b54b5c8370c23a6683eef115bfb4d005"
+      "digest": "sha256:10e3dbf587800e679cd02d476d8041e6d38590d0504647652067bc0394557daf"
     },
     {
       "path": "spec/policy-dsl-candidate.v1.gbnf",
@@ -63,12 +63,12 @@
     {
       "path": "tests/policy_dsl_check.py",
       "role": "parser-contract",
-      "digest": "sha256:15439706ef54953ff90a20bbd2a89c9fef2e6ef9ec7a423025d9d597c78a848c"
+      "digest": "sha256:ca534e39f646eb19901efb04a38c9e0b2bb5898b47cdc7aaafe292e9b9f1c47f"
     },
     {
       "path": "tests/test_policy_dsl.py",
       "role": "parser-contract",
-      "digest": "sha256:6a99cae4b07d704e447e32d36f536a87f27a042fb7ecfe7747713623ffc838f6"
+      "digest": "sha256:7e7d026594e57fe6c047f4635b969e27dce80afd5e53197e17614d3cb74ff3d1"
     },
     {
       "path": "examples/valid/contributing.policy",
@@ -294,6 +294,36 @@
       "path": "docs/POLICY_COMPACTION_ARCHITECTURE.md",
       "role": "documentation",
       "digest": "sha256:26aceeeb6eabf901317ee3b83a20eda2f805e96dd1b1c09a095c69b1793c8d3e"
+    },
+    {
+      "path": "spec/policy-dsl-registry-candidate.v1.gbnf",
+      "role": "grammar",
+      "digest": "sha256:158c76ebb6a7c2a3ecaa4dec92bb6736a68d75845521ab48f4ca7e0f8dbdac76"
+    },
+    {
+      "path": "schemas/policy-ir.v1_1.schema.json",
+      "role": "schema",
+      "digest": "sha256:b931abae2d1a12cc3c78d9c78fe21584fba9a1b79871610318e2b4d573ce9b1f"
+    },
+    {
+      "path": "examples/valid/registry-v1_1.policy",
+      "role": "example",
+      "digest": "sha256:71fb7f8e27ffec6df828ae9ad60fdf88baa8ec8dbc39016ef804088017a724cf"
+    },
+    {
+      "path": "examples/invalid/empty-block.policy",
+      "role": "example",
+      "digest": "sha256:1facd7890d67e2baa2d40a165b30311b7f6382bc8b045bb0a8c0dd68798cdfce"
+    },
+    {
+      "path": "examples/invalid/unknown-builtin-call.policy",
+      "role": "example",
+      "digest": "sha256:e730fb87a5f442bb4452604d51e58c9921b80eb4844f0840f04dcb876f51cd3d"
+    },
+    {
+      "path": "examples/invalid/duplicate-block-id.policy",
+      "role": "example",
+      "digest": "sha256:65f4b119919f592e460cd2aadbb24eca30befed3871735cbbd058ed82f5e8c68"
     }
   ],
   "namespaces": [
@@ -383,7 +413,9 @@
       "python3 profiles/sales/reference_engine.py matrix --check profiles/sales/decision-matrix.json",
       "python3 profiles/sales/reference_engine.py compare-www-plans --plans examples/sales/fixtures/www-plans.facade.json",
       "python3 profiles/sales/reference_engine.py compare-offer-home",
-      "python3 tests/policy_dsl_check.py validate profiles/llm-credential/subactor-llm-credential.policy"
+      "python3 tests/policy_dsl_check.py validate profiles/llm-credential/subactor-llm-credential.policy",
+      "python3 tests/policy_dsl_check.py validate examples/valid/registry-v1_1.policy",
+      "python3 tests/policy_dsl_check.py ir examples/valid/registry-v1_1.policy --check-schema"
     ],
     "validExamples": [
       "examples/valid/contributing.policy",
@@ -392,7 +424,8 @@
       "examples/hosting/subactor-production-server.policy",
       "examples/hosting/subactor-rpi5.policy",
       "profiles/sales/subactor-sales.policy",
-      "profiles/llm-credential/subactor-llm-credential.policy"
+      "profiles/llm-credential/subactor-llm-credential.policy",
+      "examples/valid/registry-v1_1.policy"
     ],
     "invalidExamples": [
       "examples/invalid/shell-injection.policy",
@@ -400,7 +433,10 @@
       "examples/invalid/duplicate-environment.policy",
       "examples/invalid/duplicate-transition.policy",
       "examples/invalid/undeclared-next-state.policy",
-      "examples/invalid/unclassified-dsl-fence.md"
+      "examples/invalid/unclassified-dsl-fence.md",
+      "examples/invalid/empty-block.policy",
+      "examples/invalid/unknown-builtin-call.policy",
+      "examples/invalid/duplicate-block-id.policy"
     ]
   },
   "mappings": [
