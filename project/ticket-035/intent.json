@@ -1,0 +1,102 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-035",
+  "summary": "Allow lifecycle-only ticket closure commits and close six stale active tickets",
+  "workstream": "governance",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "regression"
+  },
+  "allowedPaths": [
+    "project/ticket-035/**",
+    "project/ticket-025/README.md",
+    "project/ticket-026/README.md",
+    "project/ticket-027/README.md",
+    "project/ticket-028/README.md",
+    "project/ticket-029/README.md",
+    "project/ticket-031/README.md",
+    ".governance/governance_check.py",
+    ".governance/manifest.lock.json",
+    ".github/workflows/new-project-governance.yml",
+    "TODO.md",
+    "project/TICKETS.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b0420981931d3260125bf1433136e21364b43997",
+    "targetBranch": "main",
+    "outcome": "Allow lifecycle-only ticket closure commits in the governance gate, close six substantively complete tickets, and stop the scheduled job from fabricating a carrier-only diff.",
+    "nonGoals": [
+      "No Policy DSL parser, grammar or runtime changes",
+      "No workstream limit increase",
+      "No manual ticket allocation"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Classify a carrier-only commit as material only when every changed path is a ticket README whose sole edit transitions an active status to DONE or CANCELLED; keep all other carrier-only changes fail-closed and let a no-range run validate the repository without a synthetic diff.",
+      "components": [
+        {
+          "name": "governance-gate",
+          "paths": [
+            ".governance/governance_check.py",
+            ".governance/manifest.lock.json"
+          ]
+        },
+        {
+          "name": "governance-workflow",
+          "paths": [
+            ".github/workflows/new-project-governance.yml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the lifecycle exception, restore the scheduled diff marker, and restore the previous status projections."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -c \"import ast, pathlib; ast.parse(pathlib.Path('.governance/governance_check.py').read_text(encoding='utf-8'))\""
+        ],
+        "evidence": "The lifecycle exception compiles and remains limited to status-only ticket README transitions."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "The governance gate reports no active-ticket limit or scope-overlap errors after the six closures."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "A no-range governance run validates the repository as it stands and the full governance check passes on the delivered change."
+      }
+    ]
+  }
+}
