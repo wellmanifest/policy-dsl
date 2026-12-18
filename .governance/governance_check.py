@@ -3959,6 +3959,56 @@ def change_scoped_records(root, active, changed, governance_patterns, adoption_p
     return active, implementation
 
 
+def ticket_status_line_pattern() -> re.Pattern[str]:
+    return re.compile(r"(?mi)^-[ \t]+\*\*Status\*\*:[ \t]*[A-Z_]+[ \t]*$")
+
+
+def without_ticket_status(text: str) -> str:
+    match = ticket_status_line_pattern().search(text)
+    if match is None:
+        return text
+    return text[:match.start()] + text[match.end():]
+
+
+def lifecycle_transition_paths(
+    root: Path,
+    base: str | None,
+    changed: list[str],
+    config: dict[str, Any],
+) -> set[str]:
+    """Return ticket READMEs whose only change closes an active reservation."""
+    if base is None or not changed:
+        return set()
+    active_statuses = set(config.get("activeStatuses", ACTIVE_DEFAULT))
+    closed_statuses = set(config.get("closedStatuses", []))
+    ticket_root = config["root"].rstrip("/")
+    directory_pattern = re.compile(config["directoryPattern"])
+    transitions: set[str] = set()
+    for raw_path in changed:
+        prefix = f"{ticket_root}/"
+        if not raw_path.startswith(prefix):
+            return set()
+        parts = raw_path[len(prefix):].split("/")
+        if len(parts) != 2 or parts[1] != "README.md" or not directory_pattern.fullmatch(parts[0]):
+            return set()
+        base_content = git_revision_file(root, base, raw_path)
+        try:
+            base_text = base_content.decode("utf-8") if base_content is not None else None
+            head_text = safe_repo_path(root, raw_path).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return set()
+        if base_text is None:
+            return set()
+        base_status, _ = parse_ticket_state_text(base_text)
+        head_status, _ = parse_ticket_state_text(head_text)
+        if base_status not in active_statuses or head_status not in closed_statuses:
+            return set()
+        if without_ticket_status(base_text) != without_ticket_status(head_text):
+            return set()
+        transitions.add(raw_path)
+    return transitions
+
+
 def check_change_gate(
     root: Path,
     manifest: dict[str, Any],
@@ -3982,7 +4032,8 @@ def check_change_gate(
     active = active_ticket_records(root, config, records, report)
     active, implementation = change_scoped_records(root, active, changed, governance_patterns, adoption_paths)
     if not implementation:
-        if changed and not adoption_paths:
+        lifecycle_paths = lifecycle_transition_paths(root, base, changed, config)
+        if changed and not adoption_paths and lifecycle_paths != set(changed):
             report.add(
                 "GOV-MATERIAL-001",
                 "Changed paths contain only ticket tracking carriers.",
