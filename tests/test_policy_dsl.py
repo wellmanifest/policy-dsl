@@ -328,6 +328,84 @@ NEXT REJECTED
         with self.assertRaisesRegex(CHECK.PolicyError, "call expression requires Policy IR v1.1"):
             CHECK.validate_ir(ir_v1_call)
 
+    def test_malformed_unhashable_scalars_raise_policy_error_not_type_error(self):
+        malformed_expressions = (
+            {"node": []},
+            {"node": "unary", "operator": [], "operand": {"node": "literal", "value": 1}},
+            {"node": "binary", "operator": [], "left": {"node": "literal", "value": 1}, "right": {"node": "literal", "value": 2}},
+            {"node": "literal", "value": []},
+            {"node": "literal", "value": {}},
+            {"node": "literal", "value": None},
+            {"node": "literal", "value": float("nan")},
+        )
+        for expr in malformed_expressions:
+            with self.subTest(expr=expr):
+                with self.assertRaises(CHECK.PolicyError) as ctx:
+                    CHECK.validate_expression(expr)
+                self.assertEqual("POLICY-SEMANTIC-001", ctx.exception.code)
+
+        with self.assertRaises(CHECK.PolicyError) as ctx:
+            CHECK.validate_expression(
+                {"node": "call", "function": [], "args": [{"node": "symbol", "name": "X"}]},
+                allow_v1_1=True,
+            )
+        self.assertEqual("POLICY-SEMANTIC-001", ctx.exception.code)
+
+        base_v1 = CHECK.parse((ROOT / "examples/valid/contributing.policy").read_text(encoding="utf-8"))
+        for mutator in (
+            lambda ir: ir["document"].__setitem__("mode", []),
+            lambda ir: ir["rules"][0].__setitem__("type", []),
+            lambda ir: ir["bindings"][0].__setitem__("operator", []),
+            lambda ir: ir["environment"][1].__setitem__("value_type", []),
+        ):
+            ir = json.loads(json.dumps(base_v1))
+            mutator(ir)
+            with self.assertRaises(CHECK.PolicyError) as ctx:
+                CHECK.validate_ir(ir)
+            self.assertEqual("POLICY-SEMANTIC-001", ctx.exception.code)
+
+        base_v1_1 = CHECK.parse((ROOT / "examples/valid/registry-v1_1.policy").read_text(encoding="utf-8"))
+        for mutator in (
+            lambda ir: ir["blocks"][0].__setitem__("kind", []),
+            lambda ir: ir["blocks"][0]["fields"][0].__setitem__("value_type", []),
+        ):
+            ir = json.loads(json.dumps(base_v1_1))
+            mutator(ir)
+            with self.assertRaises(CHECK.PolicyError) as ctx:
+                CHECK.validate_ir(ir)
+            self.assertEqual("POLICY-SEMANTIC-001", ctx.exception.code)
+
+    def test_markdown_rejects_duplicate_normative_documents_and_preserves_independent_ones(self):
+        first = "```dsl\nDOCUMENT FIRST\nVERSION 1\nMODE STRICT\n```\n"
+        duplicates = (
+            '```dsl\nDOCUMENT SECOND\nVERSION 1\nMODE STRICT\nSCHEMA "wellmanifest.policy/v1"\nDO RUN evil\n```\n',
+            '```dsl\nDOCUMENT SECOND\nVERSION 1\nMODE STRICT\nSCHEMA "wellmanifest.policy/v1.1"\n```\n',
+            '```dsl\nDOCUMENT SECOND\nVERSION 1\nMODE STRICT\nSCHEMA "policy-sh@1"\n```\n',
+            "```dsl\nDOCUMENT SECOND\nVERSION 1\nMODE STRICT\n```\n",
+        )
+        for second in duplicates:
+            with self.subTest(second=second):
+                with self.assertRaisesRegex(CHECK.PolicyError, "duplicate Policy DSL DOCUMENT"):
+                    CHECK.parse_markdown(first + "\n" + second)
+
+        mixed_schema = (
+            '```dsl\nDOCUMENT MIXED\nVERSION 1\nMODE STRICT\n'
+            'SCHEMA "wellmanifest.policy/v1"\nSCHEMA "wellmanifest.twin-lifecycle/v1"\n```\n'
+        )
+        with self.assertRaisesRegex(CHECK.PolicyError, "mixes Policy DSL and external SCHEMA"):
+            CHECK.parse_markdown(mixed_schema)
+
+        preserved = (
+            '```dsl\nDOCUMENT BEFORE_EXT\nVERSION 1\nMODE STRICT\nSCHEMA "wellmanifest.twin-lifecycle/v1"\n```\n'
+            '```dsl\nDOCUMENT <PLACEHOLDER>\nVERSION 1\nMODE STRICT\n```\n'
+            '```dsl\nDOCUMENT MAIN_POLICY\nVERSION 2\nMODE STRICT\n```\n'
+            '```dsl\nDOCUMENT AFTER_EXT\nVERSION 1\nMODE STRICT\nSCHEMA "wellmanifest.merge-decision/v1"\n```\n'
+            "```dsl\nSTATE EDIT\nSTATE DONE\nRULE R-1\nWHEN OK = TRUE\nDO REQUIRE PASS\nNEXT DONE\n```\n"
+        )
+        ir = CHECK.parse_markdown(preserved)
+        self.assertEqual("MAIN_POLICY", ir["document"]["name"])
+        self.assertEqual(["R-1"], [r["id"] for r in ir["rules"]])
+
 
 if __name__ == "__main__":
     unittest.main()

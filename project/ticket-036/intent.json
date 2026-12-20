@@ -1,0 +1,86 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-036",
+  "summary": "Reject malformed Policy DSL scalars and duplicate normative documents",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-036/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "spec/POLICY_DSL.md",
+    "tests/policy_dsl_check.py",
+    "tests/test_policy_dsl.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "fd05bcfea43523203de3848ef0ec8c41f97e6a8e",
+    "outcome": "Policy DSL IR validators deterministically reject unhashable/malformed scalar fields with PolicyError, extract_markdown rejects duplicate normative Policy DSL documents while preserving independent external documents, spec/POLICY_DSL.md §3.2 matches, and dsl-manifest.json artifact digests are updated.",
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No changes to Policy IR v1/v1.1 schemas, VERSION, embedded DECISION record behavior, or independent non-policy DOCUMENT examples."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Type-guard string scalar fields before set membership checks in validate_expression/validate_ir/_validate_environment_name_type/_node_uses_v1_1, reject duplicate Policy DSL DOCUMENT headers and mixed policy/external schemas in extract_markdown, align spec/POLICY_DSL.md §3.2, and refresh the affected artifact digests in dsl-manifest.json.",
+      "components": [
+        {
+          "name": "policy-dsl-checker",
+          "paths": [
+            "dsl-manifest.json",
+            "spec/POLICY_DSL.md",
+            "tests/policy_dsl_check.py",
+            "tests/test_policy_dsl.py"
+          ]
+        }
+      ],
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "responsibilityChanges": false,
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert scalar type guards, duplicate DOCUMENT check, spec §3.2 clarification, and dsl-manifest.json digest updates."
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 tests/policy_dsl_check.py self-test",
+          "python3 -m unittest discover -s tests"
+        ],
+        "evidence": "Negative tests cover unhashable node/operator/function/mode/type/kind scalars and duplicate/mixed Markdown DOCUMENT fences alongside preserved independent external documents and exact dsl-manifest.json digests."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh",
+          "wellman check"
+        ],
+        "evidence": "Governance gate and wellman check pass with 0 errors."
+      }
+    ]
+  }
+}
