@@ -43,7 +43,7 @@
     {
       "path": "spec/POLICY_DSL.md",
       "role": "normative-source",
-      "digest": "sha256:299023a3dd5adb25a01f1f8f4a75ff71bb5afe070a08b2bf7614e04156d472e2"
+      "digest": "sha256:6f858910c910979d23bad41fa894095768845bb6af30f19cd70a605b77e6b3c4"
     },
     {
       "path": "spec/policy-dsl.ebnf",
@@ -63,12 +63,12 @@
     {
       "path": "tests/policy_dsl_check.py",
       "role": "parser-contract",
-      "digest": "sha256:ca534e39f646eb19901efb04a38c9e0b2bb5898b47cdc7aaafe292e9b9f1c47f"
+      "digest": "sha256:2823ed85089ef9484a130c6996ed9f4b47564d1feab4abe2176ca7413d8e5869"
     },
     {
       "path": "tests/test_policy_dsl.py",
       "role": "parser-contract",
-      "digest": "sha256:7e7d026594e57fe6c047f4635b969e27dce80afd5e53197e17614d3cb74ff3d1"
+      "digest": "sha256:e85b1fea357a966f741ac33f4124c18f04f47385b80204c5c66f135ed0dcec65"
     },
     {
       "path": "examples/valid/contributing.policy",

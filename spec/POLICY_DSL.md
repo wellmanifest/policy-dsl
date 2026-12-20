@@ -93,9 +93,11 @@ classifies every fence whose info string is exactly `dsl`, in source order:
 1. a fence whose first statement is `DOCUMENT <...>` with angle-bracket
    placeholder metadata is an illustration and is ignored;
 2. a fence whose first statement is a concrete `DOCUMENT <symbol>` header is:
-   - an independent embedded document when it declares a `SCHEMA` other than
-     `wellmanifest.policy/v1` or `policy-sh@1`, or when the Policy DSL header
-     was already selected; it is ignored;
+   - an independent embedded document when it declares only external `SCHEMA`
+     identities other than `wellmanifest.policy/v1`, `wellmanifest.policy/v1.1`
+     or `policy-sh@1`; it is ignored;
+   - rejected with `POLICY-SYNTAX-001` if it mixes Policy DSL and external
+     `SCHEMA` declarations, or if a Policy DSL header was already selected;
    - otherwise the Policy DSL header, which is selected;
 3. a fence whose first statement starts a registered independent record kind is
    ignored. The closed registry for Policy DSL 1 contains `DECISION`
