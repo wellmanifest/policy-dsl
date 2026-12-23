@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-037",
+  "summary": "Validation path of a domain profile (P-02)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-037/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/LOGIC_FLOW.md",
+    "docs/VALIDATION_PATH.md",
+    "dsl-manifest.json",
+    "tests/test_validation_path.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "95e0d694550bbc149a6a154eb5250205f9fc3514",
+    "outcome": "The validation steps of generated policies and reviewed profiles are documented and proved by separate tests.",
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No change to the checker, the profiles, the grammar or VERSION."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Describe the existing steps and keep validate_candidate as the boundary for generated policies only.",
+      "components": [
+        {
+          "name": "validation-path",
+          "paths": [
+            "docs/LOGIC_FLOW.md",
+            "docs/VALIDATION_PATH.md",
+            "dsl-manifest.json",
+            "tests/test_validation_path.py"
+          ]
+        }
+      ],
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "responsibilityChanges": false,
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit; no runtime behavior depends on it."
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_*.py'"
+        ],
+        "evidence": "SyntaxStep, CandidateStep, DomainStep and EvaluationStep pass separately."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest tests/test_manifest.py"
+        ],
+        "evidence": "The manifest digest equals the checker file."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "git diff --stat origin/main -- profiles tests/policy_dsl_check.py"
+        ],
+        "evidence": "The diff is empty."
+      }
+    ]
+  }
+}

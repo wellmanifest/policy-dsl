@@ -13,6 +13,9 @@ read inert bytes
   -> require independent authority for effects
 ```
 
+[`VALIDATION_PATH.md`](VALIDATION_PATH.md) says which check applies to a generated
+policy and which to a reviewed profile.
+
 Failures before the protected authority boundary are validation findings. They
 never trigger a fallback to shell parsing, natural-language interpretation,
 client-side trust, last-writer-wins conflict resolution or model judgment.
