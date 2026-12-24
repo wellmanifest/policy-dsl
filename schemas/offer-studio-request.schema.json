@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/offer-studio/request.v1.schema.json",
+  "title": "Offer Studio Request v1",
+  "description": "Closed input of the offer-studio profile. A fact that nobody confirmed is null; a missing field is an error.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "offer_id",
+    "current_revision",
+    "approved_revision",
+    "facts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "offer.studio/request/v1"
+    },
+    "offer_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "current_revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "approved_revision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/revision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "facts": {
+      "$ref": "#/$defs/facts"
+    }
+  },
+  "$defs": {
+    "revision": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "client_data_confirmed",
+        "staging_ready",
+        "capacity_confirmed"
+      ],
+      "properties": {
+        "client_data_confirmed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "staging_ready": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "capacity_confirmed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
