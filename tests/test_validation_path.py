@@ -46,7 +46,7 @@ def decide_with(text, plan="saas-start", promo="NOCC100"):
 
 class SyntaxStep(unittest.TestCase):
     def test_reviewed_profiles_parse(self):
-        self.assertEqual(3, len(REVIEWED))
+        self.assertEqual(4, len(REVIEWED))
         for path in REVIEWED:
             with self.subTest(path=path.name):
                 CHECK.validate_ir(CHECK.parse(path.read_text(encoding="utf-8")))

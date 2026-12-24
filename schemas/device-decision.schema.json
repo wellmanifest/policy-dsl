@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/device/decision.v1.schema.json",
+  "title": "Device Adopter Decision v1",
+  "description": "Closed, inert decision. It never scans BLE, connects to a device, changes configuration or updates firmware.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "input",
+    "decision",
+    "allowed_menu",
+    "candidates",
+    "denied",
+    "policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "device.adopter/decision/v1"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "facts"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        }
+      }
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "FAIL_CLOSED"
+      ]
+    },
+    "allowed_menu": {
+      "$ref": "#/$defs/effects"
+    },
+    "candidates": {
+      "$ref": "#/$defs/effects"
+    },
+    "denied": {
+      "$ref": "#/$defs/effects"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "version",
+        "matched_rules",
+        "required",
+        "forbidden"
+      ],
+      "properties": {
+        "document": {
+          "const": "DEVICE_ADOPTER"
+        },
+        "version": {
+          "const": 1
+        },
+        "matched_rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "DEVICE-TRUST-TRUSTED",
+              "DEVICE-TRUST-UNTRUSTED",
+              "DEVICE-TRUST-UNKNOWN",
+              "DEVICE-SCAN-TTL",
+              "DEVICE-WINDOW",
+              "DEVICE-LOCAL-AUTHORITY",
+              "DEVICE-CONSENT"
+            ]
+          }
+        },
+        "required": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "VALID_SCAN_TTL",
+              "FRESH_TEN_SECOND_WINDOW",
+              "LOCAL_AUTHORITY",
+              "EXPLICIT_CONSENT"
+            ]
+          }
+        },
+        "forbidden": {
+          "$ref": "#/$defs/effects"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ble_trust",
+        "scan_ttl_seconds",
+        "window_seconds",
+        "operation_effect",
+        "local_authority",
+        "consent"
+      ],
+      "properties": {
+        "ble_trust": {
+          "enum": [
+            "TRUSTED",
+            "UNTRUSTED",
+            "UNKNOWN"
+          ]
+        },
+        "scan_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "operation_effect": {
+          "enum": [
+            "BLE_SCAN",
+            "BLE_CONNECT",
+            "BLE_PAIR",
+            "DEVICE_CONFIG",
+            "FIRMWARE_UPDATE"
+          ]
+        },
+        "local_authority": {
+          "type": "boolean"
+        },
+        "consent": {
+          "enum": [
+            "GRANTED",
+            "DENIED",
+            "MISSING"
+          ]
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "BLE_SCAN",
+          "BLE_CONNECT",
+          "BLE_PAIR",
+          "DEVICE_CONFIG",
+          "FIRMWARE_UPDATE"
+        ]
+      }
+    }
+  }
+}
