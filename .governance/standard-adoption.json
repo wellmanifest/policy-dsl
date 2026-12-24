@@ -12,259 +12,69 @@
   "adoptions": [
     {
       "id": "wellmanifest/new-project",
-      "level": "S4",
+      "version": "0.20.32",
+      "revision": "b6ba9c21a65a6a5648ecf904b64c3b75295e136f",
       "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "level": "S2",
       "artifacts": [
         {
           "target": ".governance/manifest.json",
           "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+        },
+        {
+          "target": ".governance/manifest.lock.json",
+          "sha256": "83e1691c40c6578f250608a68da646ae4ac83039cb04f5c1f2726cee4f4190e2"
         }
       ],
       "evidence": [
         {
           "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/manifest.schema.json",
+          "sha256": "5aa2ccd3f6898834d4e39a78342448145490be56aa132e16ac7c9d64acef8f73"
         },
         {
           "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/governance_check.py",
+          "sha256": "a6cfe0fe2c9278a1ac31c425f87491ffa3f515f44f2dba990fceea7f2adf5bb9"
         },
         {
           "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S4",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ]
-    },
-    {
-      "id": "wellmanifest/git-lifecycle",
-      "level": "S4",
-      "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "artifacts": [
-        {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ],
-      "evidence": [
-        {
-          "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S4",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/manifest.lock.json",
+          "sha256": "83e1691c40c6578f250608a68da646ae4ac83039cb04f5c1f2726cee4f4190e2"
         }
       ]
     },
     {
       "id": "wellmanifest/worktrees",
-      "level": "S3",
+      "version": "0.5.3",
+      "revision": "57bcd6b6f5d266fa9952824f1d89d4d45d8a386d",
       "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "level": "S2",
       "artifacts": [
         {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "target": ".governance/worktrees.schema.json",
+          "sha256": "bb5989c19ee33d9beafa34576ef568ef70384a664ccf763ac2e29dde3a464756"
+        },
+        {
+          "target": ".governance/worktree_path_check.py",
+          "sha256": "fad10912f3b14913cc348880996b636ba0d31ea66a853dd264b53e4e66f17feb"
         }
       ],
       "evidence": [
         {
           "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/worktrees.schema.json",
+          "sha256": "bb5989c19ee33d9beafa34576ef568ef70384a664ccf763ac2e29dde3a464756"
         },
         {
           "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/worktree_path_check.py",
+          "sha256": "fad10912f3b14913cc348880996b636ba0d31ea66a853dd264b53e4e66f17feb"
         },
         {
           "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ]
-    },
-    {
-      "id": "wellmanifest/merge",
-      "level": "S4",
-      "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "artifacts": [
-        {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ],
-      "evidence": [
-        {
-          "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S4",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ]
-    },
-    {
-      "id": "wellmanifest/validation-attestation",
-      "level": "S4",
-      "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "artifacts": [
-        {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ],
-      "evidence": [
-        {
-          "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S4",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ]
-    },
-    {
-      "id": "wellmanifest/ticket-lifecycle",
-      "level": "S3",
-      "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "artifacts": [
-        {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ],
-      "evidence": [
-        {
-          "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ]
-    },
-    {
-      "id": "wellmanifest/logs",
-      "level": "S3",
-      "model": "protected-conformance",
-      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "artifacts": [
-        {
-          "target": ".governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        }
-      ],
-      "evidence": [
-        {
-          "level": "S0",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S1",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S2",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
-        },
-        {
-          "level": "S3",
-          "uri": "./.governance/manifest.json",
-          "sha256": "9e8b9c7fbccac7bbfe51802f4e895678495b163dccd878553ab848bb7a4ad34c"
+          "uri": "./.governance/worktrees.lock.json",
+          "sha256": "5d42f7a7a1afc319dd8f670730f564271d886e22fe7ea61dd0d12911e7ce05ca"
         }
       ]
     }
