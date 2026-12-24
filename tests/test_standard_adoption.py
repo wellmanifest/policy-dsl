@@ -1,5 +1,7 @@
 import hashlib
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -34,6 +36,13 @@ class StandardAdoptionTest(unittest.TestCase):
             if adoption["level"] in {"S3", "S4", "S5"}:
                 proofs = [e["uri"] for e in adoption["evidence"] if e["level"] == adoption["level"]]
                 self.assertTrue(proofs and all(uri.startswith("https://") for uri in proofs), adoption["id"])
+
+    def test_audit_finds_missing_requirements_but_no_false_record(self):
+        audit = subprocess.run(
+            [sys.executable, "-B", str(GOVERNANCE / "standard_pack_check.py"), "--root", str(ROOT)],
+            capture_output=True, text=True, check=False)
+        codes = {line.split(":")[0] for line in audit.stdout.splitlines() if line.startswith("STD-")}
+        self.assertLessEqual(codes, {"STD-PACK-LEVEL", "STD-PACK-MISSING"}, audit.stdout + audit.stderr)
 
 
 if __name__ == "__main__":

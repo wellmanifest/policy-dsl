@@ -21,5 +21,60 @@
   "stacks": [],
   "dependsOn": [],
   "conflictsWith": [],
-  "integrationTicket": null
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "65d160114114e3075445d19388adc1260ec4d010",
+    "targetBranch": "main",
+    "outcome": "The adoption record names only revisions that exist and that a managed lock confirms.",
+    "nonGoals": [
+      "Move any pin.",
+      "Claim hosted enforcement."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Derive the record from managed locks and guard it with a test.",
+      "components": [
+        {
+          "name": "adoption-record",
+          "paths": [
+            "tests/test_standard_adoption.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest tests.test_standard_adoption"
+        ],
+        "evidence": "3 tests pass."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 .governance/standard_pack_check.py --root ."
+        ],
+        "evidence": "Seven audit findings."
+      }
+    ]
+  }
 }
