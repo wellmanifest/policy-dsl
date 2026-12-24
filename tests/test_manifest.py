@@ -55,6 +55,22 @@ class DslManifestTest(unittest.TestCase):
             manifest["conformance"]["validExamples"],
         )
 
+    def test_offer_studio_profile_is_published_by_the_manifest(self):
+        manifest = json.loads((ROOT / "dsl-manifest.json").read_text(encoding="utf-8"))
+        paths = {artifact["path"] for artifact in manifest["artifacts"]}
+        expected = {
+            "profiles/offer-studio/README.md",
+            "profiles/offer-studio/offer-studio.policy",
+            "profiles/offer-studio/reference_engine.py",
+            "schemas/offer-studio-request.schema.json",
+            "schemas/offer-studio-decision.schema.json",
+            "tests/test_offer_studio_profile.py",
+        }
+        self.assertTrue(expected <= paths)
+        self.assertIn(
+            "profiles/offer-studio/offer-studio.policy", manifest["conformance"]["validExamples"]
+        )
+
     def test_dsl_standards_lock_contract_digest(self):
         manifest = json.loads((ROOT / "dsl-manifest.json").read_text(encoding="utf-8"))
         lock = manifest["standardsLock"]

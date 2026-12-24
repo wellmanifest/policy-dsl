@@ -1,0 +1,115 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-038",
+  "summary": "Offer studio profile (P-01)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-038/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "profiles/offer-studio/**",
+    "schemas/offer-studio-decision.schema.json",
+    "schemas/offer-studio-request.schema.json",
+    "tests/test_manifest.py",
+    "tests/test_offer_studio_profile.py",
+    "tests/test_validation_path.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "a2c506aa4987f884d441635da3915345443564f2",
+    "outcome": "A separate offer-studio profile returns a closed decision about readiness and customer approval, without payment or publication.",
+    "complexity": "M",
+    "estimatedMinutes": 45,
+    "budgets": {
+      "maxImplementationFiles": 9,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 2,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No change to the checker, the grammar, the sales or llm-credential profile, or VERSION.",
+      "No storage of approvals, no price calculation and no adoption in an application."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add one profile with its own closed vocabulary and a small evaluator; missing data and a negative answer are different statuses, and a revision is a content digest.",
+      "components": [
+        {
+          "name": "offer-studio-profile",
+          "paths": [
+            "dsl-manifest.json",
+            "profiles/offer-studio/**",
+            "schemas/offer-studio-decision.schema.json",
+            "schemas/offer-studio-request.schema.json",
+            "tests/test_manifest.py",
+            "tests/test_offer_studio_profile.py",
+            "tests/test_validation_path.py"
+          ]
+        }
+      ],
+      "interfaceChanges": [
+        "New schema offer.studio/request/v1.",
+        "New schema offer.studio/decision/v1."
+      ],
+      "dataChanges": [],
+      "responsibilityChanges": false,
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit; no consumer uses the profile yet."
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_offer_studio_profile.py'"
+        ],
+        "evidence": "All 81 combinations of facts and approval; missing data gives WAITING_INPUT and a negative answer gives BLOCKED."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_offer_studio_profile.py'"
+        ],
+        "evidence": "An approval of revision 1 gives REAPPROVAL_REQUIRED for revision 2."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_offer_studio_profile.py'"
+        ],
+        "evidence": "Unknown symbols, values, opcodes, descriptors and request fields are rejected."
+      },
+      {
+        "criterion": "AC-04",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_offer_studio_profile.py'"
+        ],
+        "evidence": "Every decision forbids COLLECT_PAYMENT and PUBLISH_OFFER; a policy without the prohibition is rejected."
+      },
+      {
+        "criterion": "AC-05",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_*.py'"
+        ],
+        "evidence": "The full suite passes, including the manifest digests."
+      }
+    ]
+  }
+}

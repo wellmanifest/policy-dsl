@@ -183,7 +183,7 @@
     {
       "path": "tests/test_manifest.py",
       "role": "parser-contract",
-      "digest": "sha256:d99b95528a980e51ec27f74445a7403bd9a702b636710f099e81b5040567cb95"
+      "digest": "sha256:2da40acdc6987dfba32251251d51530e73fdb68c0e20d7368e3009d05d47fd01"
     },
     {
       "path": "profiles/sales/subactor-sales.policy",
@@ -324,6 +324,36 @@
       "path": "examples/invalid/duplicate-block-id.policy",
       "role": "example",
       "digest": "sha256:65f4b119919f592e460cd2aadbb24eca30befed3871735cbbd058ed82f5e8c68"
+    },
+    {
+      "path": "schemas/offer-studio-request.schema.json",
+      "role": "schema",
+      "digest": "sha256:ef5e3c4c55a6e79aca0c4d80eb104f0c0af5c19a6301d9def8686e81f1a0b934"
+    },
+    {
+      "path": "schemas/offer-studio-decision.schema.json",
+      "role": "schema",
+      "digest": "sha256:f289642886cb426b803e78954d84e4385b26067b970922d9bcb22393ba836c33"
+    },
+    {
+      "path": "tests/test_offer_studio_profile.py",
+      "role": "parser-contract",
+      "digest": "sha256:415052c8359d537592a38254ace6bf58271f9e3eaa85a115cb71e4f516a7b97a"
+    },
+    {
+      "path": "profiles/offer-studio/offer-studio.policy",
+      "role": "example",
+      "digest": "sha256:75cf68be826c888f0f353370c1fec22eff14ac26c2008cc59c64de27d65d9905"
+    },
+    {
+      "path": "profiles/offer-studio/reference_engine.py",
+      "role": "parser-contract",
+      "digest": "sha256:bf1d59cb19d4843ab44099e41a197bfab058a238fea5f9ba087fbecb067206d8"
+    },
+    {
+      "path": "profiles/offer-studio/README.md",
+      "role": "documentation",
+      "digest": "sha256:84a7e86dad40583a3718e7eb23c29c4140009ca8d6a0f4b4e08cc5f695dfbecb"
     }
   ],
   "namespaces": [
@@ -415,7 +445,8 @@
       "python3 profiles/sales/reference_engine.py compare-offer-home",
       "python3 tests/policy_dsl_check.py validate profiles/llm-credential/subactor-llm-credential.policy",
       "python3 tests/policy_dsl_check.py validate examples/valid/registry-v1_1.policy",
-      "python3 tests/policy_dsl_check.py ir examples/valid/registry-v1_1.policy --check-schema"
+      "python3 tests/policy_dsl_check.py ir examples/valid/registry-v1_1.policy --check-schema",
+      "python3 tests/policy_dsl_check.py validate profiles/offer-studio/offer-studio.policy"
     ],
     "validExamples": [
       "examples/valid/contributing.policy",
@@ -425,7 +456,8 @@
       "examples/hosting/subactor-rpi5.policy",
       "profiles/sales/subactor-sales.policy",
       "profiles/llm-credential/subactor-llm-credential.policy",
-      "examples/valid/registry-v1_1.policy"
+      "examples/valid/registry-v1_1.policy",
+      "profiles/offer-studio/offer-studio.policy"
     ],
     "invalidExamples": [
       "examples/invalid/shell-injection.policy",
