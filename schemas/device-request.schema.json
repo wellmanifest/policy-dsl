@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/device/request.v1.schema.json",
+  "title": "Device Adopter Request v1",
+  "description": "Closed input of the inert device-adopter profile. A missing field is an error; unknown trust or consent values fail closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_id",
+    "facts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "device.adopter/request/v1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "facts": {
+      "$ref": "#/$defs/facts"
+    }
+  },
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ble_trust",
+        "scan_ttl_seconds",
+        "window_seconds",
+        "operation_effect",
+        "local_authority",
+        "consent"
+      ],
+      "properties": {
+        "ble_trust": {
+          "enum": [
+            "TRUSTED",
+            "UNTRUSTED",
+            "UNKNOWN"
+          ]
+        },
+        "scan_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        "operation_effect": {
+          "enum": [
+            "BLE_SCAN",
+            "BLE_CONNECT",
+            "BLE_PAIR",
+            "DEVICE_CONFIG",
+            "FIRMWARE_UPDATE"
+          ]
+        },
+        "local_authority": {
+          "type": "boolean"
+        },
+        "consent": {
+          "enum": [
+            "GRANTED",
+            "DENIED",
+            "MISSING"
+          ]
+        }
+      }
+    }
+  }
+}
