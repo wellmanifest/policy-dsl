@@ -33,6 +33,9 @@ EFFECTS = ("BLE_CONNECT", "BLE_PAIR", "BLE_SCAN", "DEVICE_CONFIG", "FIRMWARE_UPD
 WINDOW_SECONDS = 10
 SCAN_TTL_MIN_SECONDS = 1
 SCAN_TTL_MAX_SECONDS = 10
+# Upper bound of both time facts in schemas/device-request.schema.json.
+FACT_MAX_SECONDS = 3600
+INTEGER_FACTS = ("scan_ttl_seconds", "window_seconds")
 
 # Request fact -> policy symbol.
 FACT_SYMBOLS = {
@@ -101,9 +104,14 @@ def _exact_keys(value: Any, expected: Iterable[str], label: str) -> None:
         )
 
 
-def _integer(value: Any, label: str) -> None:
-    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-        raise DevicePolicyError(f"{label} must be a non-negative integer")
+def _integer(value: Any, label: str) -> int:
+    """Return the integer that JSON Schema would accept here; 5.0 is the integer 5."""
+
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= FACT_MAX_SECONDS:
+        raise DevicePolicyError(f"{label} must be an integer from 0 to {FACT_MAX_SECONDS}")
+    return value
 
 
 def validate_request(request: Any) -> None:
@@ -126,14 +134,25 @@ def validate_request(request: Any) -> None:
         raise DevicePolicyError(f"unknown operation_effect: {facts['operation_effect']!r}")
     if not isinstance(facts["local_authority"], bool):
         raise DevicePolicyError("local_authority must be a boolean")
-    _integer(facts["scan_ttl_seconds"], "scan_ttl_seconds")
-    _integer(facts["window_seconds"], "window_seconds")
+    for name in INTEGER_FACTS:
+        _integer(facts[name], name)
+
+
+def _canonical_facts(request: Mapping[str, Any]) -> dict[str, Any]:
+    """Return the facts in policy order; equal requests give byte-equal decisions."""
+
+    facts = request["facts"]
+    return {
+        name: _integer(facts[name], name) if name in INTEGER_FACTS else facts[name]
+        for name in FACT_SYMBOLS
+    }
 
 
 def map_facts(request: Mapping[str, Any]) -> dict[str, Any]:
     """Map a valid request to the only symbols that the policy may read."""
 
-    return {symbol: request["facts"][name] for name, symbol in FACT_SYMBOLS.items()}
+    facts = _canonical_facts(request)
+    return {symbol: facts[name] for name, symbol in FACT_SYMBOLS.items()}
 
 
 def _check_operand(node: Mapping[str, Any]) -> None:
@@ -288,12 +307,11 @@ def decide(request: Any) -> dict[str, Any]:
     else:
         decision = "DENY"
 
-    facts = request["facts"]
     return {
         "schema": DECISION_SCHEMA,
         "input": {
             "request_id": request["request_id"],
-            "facts": {name: facts[name] for name in FACT_SYMBOLS},
+            "facts": _canonical_facts(request),
         },
         "decision": decision,
         "allowed_menu": allowed_menu,
