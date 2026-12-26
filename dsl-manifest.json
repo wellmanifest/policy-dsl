@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/0e088f9efa06a903d1674f42b8ac6afaa0fdf071/schemas/dsl-manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.policy",
   "name": "Wellmanifest Policy DSL",
@@ -183,7 +183,7 @@
     {
       "path": "tests/test_manifest.py",
       "role": "parser-contract",
-      "digest": "sha256:47c8e633a8f178b04d62ca2df8c61942b59fadc054665090699e13d9c88d508c"
+      "digest": "sha256:c2692e93e11f9aca03d2911a42ffd8e6a70b65d5f38b083b543f640ab26e74fc"
     },
     {
       "path": "profiles/sales/subactor-sales.policy",
@@ -530,11 +530,11 @@
         "standard": "wellmanifest.dsl",
         "version": "0.1.0-dev",
         "repository": "https://github.com/wellmanifest/dsl",
-        "revision": "0e088f9efa06a903d1674f42b8ac6afaa0fdf071",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
         "contracts": [
           {
-            "ref": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
-            "digest": "sha256:34d356b76bbd483372df84bb986e15bb84e9c1f8b11b7dc9e3a6c7276c85ed13"
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
           }
         ]
       },

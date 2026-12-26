@@ -95,11 +95,11 @@ class DslManifestTest(unittest.TestCase):
         self.assertIn("wellmanifest.dsl", by_standard)
         self.assertNotIn("wellmanifest.wellm", by_standard)
         dsl = by_standard["wellmanifest.dsl"]
-        self.assertEqual(dsl["revision"], "0e088f9efa06a903d1674f42b8ac6afaa0fdf071")
+        self.assertEqual(dsl["revision"], "c9b44856168e80a0738342d0551c0f2ff64012c2")
         self.assertEqual(len(dsl["contracts"]), 1)
         self.assertEqual(
             dsl["contracts"][0]["digest"],
-            "sha256:34d356b76bbd483372df84bb986e15bb84e9c1f8b11b7dc9e3a6c7276c85ed13",
+            "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15",
         )
         self.assertIn(dsl["revision"], manifest["$schema"])
 
