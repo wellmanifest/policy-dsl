@@ -312,6 +312,25 @@ class RequestTest(unittest.TestCase):
             with self.subTest(name):
                 self.assertRejected(change, message)
 
+    def test_time_facts_accept_exactly_the_schema_integers(self):
+        limits = schema("request")["$defs"]["facts"]["properties"]
+        for name in DEVICE.INTEGER_FACTS:
+            self.assertEqual(
+                ("integer", 0, DEVICE.FACT_MAX_SECONDS),
+                (limits[name]["type"], limits[name]["minimum"], limits[name]["maximum"]),
+            )
+            for value in (0, 3600, 5.0):
+                with self.subTest(name=name, accepted=value):
+                    DEVICE.decide(request(**{name: value}))
+            for value in (3601, 3601.0, -1.0, 9.5, float("inf"), float("nan"), True):
+                with self.subTest(name=name, refused=value), self.assertRaisesRegex(DEVICE.DevicePolicyError, name):
+                    DEVICE.decide(request(**{name: value}))
+
+    def test_a_whole_float_gives_the_same_decision_bytes(self):
+        whole = DEVICE.decide(request(scan_ttl_seconds=5, window_seconds=10))
+        as_float = DEVICE.decide(request(scan_ttl_seconds=5.0, window_seconds=10.0))
+        self.assertEqual(json.dumps(whole), json.dumps(as_float))
+
     def test_request_must_be_an_object(self):
         for value in (None, [], "x"):
             with self.subTest(value=value), self.assertRaises(DEVICE.DevicePolicyError):

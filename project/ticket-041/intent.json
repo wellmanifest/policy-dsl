@@ -1,0 +1,83 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-041",
+  "summary": "Device evaluator accepts the same integers as the schema",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-041/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/device/reference_engine.py",
+    "tests/test_device_profile.py",
+    "profiles/device/README.md",
+    "dsl-manifest.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "40acee201df1e69a42f9130d198212cd65e08101",
+    "targetBranch": "main",
+    "outcome": "The device evaluator accepts the same time values as its request schema.",
+    "nonGoals": [
+      "No schema, policy or decision field changes."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Normalise both time facts once in the evaluator, with the bounds of the schema.",
+      "components": [
+        {
+          "name": "device-profile",
+          "paths": [
+            "profiles/device/**",
+            "tests/test_device_profile.py",
+            "dsl-manifest.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest tests.test_device_profile tests.test_manifest"
+        ],
+        "evidence": "test_time_facts_accept_exactly_the_schema_integers"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest tests.test_device_profile tests.test_manifest"
+        ],
+        "evidence": "test_a_whole_float_gives_the_same_decision_bytes"
+      }
+    ]
+  }
+}

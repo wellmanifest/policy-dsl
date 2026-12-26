@@ -358,7 +358,7 @@
     {
       "path": "profiles/device/README.md",
       "role": "documentation",
-      "digest": "sha256:d5a5387f545f740c2470ebafef66c3b907feefb2ea68fb804f09c86226fb834b"
+      "digest": "sha256:c8d1b53611d185ff30cd75f1a86636a49d22d99583e61e8955cd19ee52be06f3"
     },
     {
       "path": "profiles/device/device.policy",
@@ -368,7 +368,7 @@
     {
       "path": "profiles/device/reference_engine.py",
       "role": "parser-contract",
-      "digest": "sha256:6866243ad07e28675ef6ab583ca605f8cc164b9447e4d6f0616759236731ed2a"
+      "digest": "sha256:6b715f500d19e3241752d0e6c784055379adbcf984015f3e4f2cd75510d5177a"
     },
     {
       "path": "schemas/device-request.schema.json",
@@ -383,7 +383,7 @@
     {
       "path": "tests/test_device_profile.py",
       "role": "parser-contract",
-      "digest": "sha256:27ee5923ceb787505ecd8e5be0d4e0b1dd7c62c615f09a1d307e74aa5d2f0e4a"
+      "digest": "sha256:978f75c69a625d0a10f1306434bd38b31efbfb98c8fc037bcec74d6932f39b57"
     }
   ],
   "namespaces": [

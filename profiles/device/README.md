@@ -15,8 +15,8 @@ authorization boundary.
 | Request fact | Policy symbol | Values |
 | --- | --- | --- |
 | `ble_trust` | `BLE_TRUST` | `TRUSTED`, `UNTRUSTED`, `UNKNOWN` |
-| `scan_ttl_seconds` | `SCAN_TTL_SECONDS` | non-negative integer |
-| `window_seconds` | `WINDOW_SECONDS_OBSERVED` | non-negative integer |
+| `scan_ttl_seconds` | `SCAN_TTL_SECONDS` | integer from 0 to 3600 |
+| `window_seconds` | `WINDOW_SECONDS_OBSERVED` | integer from 0 to 3600 |
 | `operation_effect` | `OPERATION_EFFECT` | one closed effect name |
 | `local_authority` | `LOCAL_AUTHORITY` | `true`, `false` |
 | `consent` | `CONSENT` | `GRANTED`, `DENIED`, `MISSING` |
