@@ -313,7 +313,7 @@ class RequestTest(unittest.TestCase):
                 self.assertRejected(change, message)
 
     def test_time_facts_accept_exactly_the_schema_integers(self):
-        limits = schema("request")["properties"]["facts"]["properties"]
+        limits = schema("request")["$defs"]["facts"]["properties"]
         for name in DEVICE.INTEGER_FACTS:
             self.assertEqual(
                 ("integer", 0, DEVICE.FACT_MAX_SECONDS),

@@ -13,7 +13,9 @@
     "TODO.md",
     "project/TICKETS.md",
     "profiles/device/reference_engine.py",
-    "tests/test_device_profile.py"
+    "tests/test_device_profile.py",
+    "profiles/device/README.md",
+    "dsl-manifest.json"
   ],
   "forbiddenPaths": [
     "project/ticket-*/user-*.md"
@@ -29,10 +31,10 @@
     "nonGoals": [
       "No schema, policy or decision field changes."
     ],
-    "complexity": "XS",
+    "complexity": "S",
     "estimatedMinutes": 20,
     "budgets": {
-      "maxImplementationFiles": 2,
+      "maxImplementationFiles": 4,
       "maxAffectedComponents": 1,
       "maxPublicInterfaceChanges": 0,
       "maxRuntimeDependencies": 0
@@ -44,7 +46,9 @@
         {
           "name": "device-profile",
           "paths": [
-            "profiles/device/**"
+            "profiles/device/**",
+            "tests/test_device_profile.py",
+            "dsl-manifest.json"
           ]
         }
       ],
@@ -63,14 +67,14 @@
       {
         "criterion": "AC-01",
         "commands": [
-          "python3 -m unittest tests.test_device_profile"
+          "python3 -m unittest tests.test_device_profile tests.test_manifest"
         ],
         "evidence": "test_time_facts_accept_exactly_the_schema_integers"
       },
       {
         "criterion": "AC-02",
         "commands": [
-          "python3 -m unittest tests.test_device_profile"
+          "python3 -m unittest tests.test_device_profile tests.test_manifest"
         ],
         "evidence": "test_a_whole_float_gives_the_same_decision_bytes"
       }
