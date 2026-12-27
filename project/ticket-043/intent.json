@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-043",
+  "summary": "Validate typed v1.1 block fields and document registry profile boundary",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-043/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "spec/POLICY_DSL.md",
+    "tests/policy_dsl_check.py",
+    "tests/test_policy_dsl.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e821a2e2a50e099a84148be550676e89019d38bb",
+    "targetBranch": "main",
+    "outcome": "Policy DSL v1.1 rejects mismatched literal/list block field types, documents the wellmanifest/registry consumer profile boundary, and updates manifest digests.",
+    "nonGoals": [
+      "No schema breaking changes and no runtime/effect executor in policy-dsl."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Enforce concrete block field value_type matching in policy_dsl_check.py without rejecting symbolic bindings, document the registry consumer profile in POLICY_DSL.md, and refresh dsl-manifest.json artifact digests.",
+      "components": [
+        {
+          "name": "policy-dsl-v1-1",
+          "paths": [
+            "dsl-manifest.json",
+            "spec/POLICY_DSL.md",
+            "tests/policy_dsl_check.py",
+            "tests/test_policy_dsl.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_*.py'"
+        ],
+        "evidence": "test_v1_1_invalid_fixtures_and_strict_v1_isolation"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest tests.test_manifest"
+        ],
+        "evidence": "test_version_and_artifact_digests"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 tests/policy_dsl_check.py self-test"
+        ],
+        "evidence": "POLICY-CONFORMANCE-PASS"
+      }
+    ]
+  }
+}

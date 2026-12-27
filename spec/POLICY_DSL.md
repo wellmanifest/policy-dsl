@@ -154,8 +154,10 @@ parser emits the closed `wellmanifest.policy/ir/v1.1` contract
    declare structured source/target configurations using `KEY [: TYPE] = expr`
    fields inside `... END` delimiters (avoiding `{PLACEHOLDER}` collisions).
    Empty blocks, duplicate `(kind, id)` pairs, duplicate field names within a
-   block, and unknown field types MUST fail closed (`POLICY-SYNTAX-001` /
-   `POLICY-SEMANTIC-001`).
+   block, unknown field types, and concrete literal/list values that mismatch
+   the declared `TYPE` (`BOOLEAN`, `INTEGER`, `NUMBER`, `STRING`/`URL`/`PATH`,
+   `LIST`) MUST fail closed (`POLICY-SYNTAX-001` / `POLICY-SEMANTIC-001`).
+   Symbolic expressions remain validated after explicit consumer binding.
 2. **Named directive arguments**: `DO` and `FORBID` clauses MAY pass
    `KEY = expr` pairs (e.g., `DO INCLUDE TARGET = POA_MENU_V1 APPROVAL = "none"`),
    represented as `binary` `=` nodes inside the directive payload. Repeating the
@@ -168,6 +170,16 @@ parser emits the closed `wellmanifest.policy/ir/v1.1` contract
 4. **Closed pure built-in functions (`COUNT`, `UNIQUE`, `HAS_FIELDS`, `ALL_HAVE`, `LEN`)**:
    map to `{"node": "call", "function": <name>, "args": [...]}` with 1..8
    arguments. Any undeclared function call MUST fail with `POLICY-SYNTAX-001`.
+
+The `wellmanifest/registry` domain pack (`POLICY "wellmanifest.registry/policy/v1"`)
+is a conforming v1.1 consumer profile. It binds domain opcodes
+(`INCLUDE`, `APPLY_PROFILE`, `SET`, `REQUIRE`, `RECORD`, `NORMALIZE_EFFECTS`)
+and projection lifecycle fields (`REFRESH`, `TTL`, `ALSO_EMIT`, `SORT_BY`) with
+sidecar digests (`sourceDigests`, `sourceFingerprint`). Even when resolved
+dynamically on source or TTL drift, compiled registry projections remain inert
+catalog data (`grants_execution_authority: false`); consumers MUST NOT create
+ad-hoc parallel rule languages to bypass this profile or grant execution/merge
+authority directly from Policy DSL text.
 
 ## 4. Expressions
 
