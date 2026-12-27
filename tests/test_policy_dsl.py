@@ -318,6 +318,40 @@ NEXT REJECTED
                 "DOCUMENT BAD_TYPE\nVERSION 1\nMODE STRICT\nSOURCE S1\n  X : DICT = 1\nEND\n"
             )
 
+        valid_typed = (
+            "DOCUMENT TYPED_OK\nVERSION 1\nMODE STRICT\n"
+            "SOURCE S1\n"
+            "  ENABLED : BOOLEAN = TRUE\n"
+            "  RETRIES : INTEGER = -2\n"
+            "  RATIO : NUMBER = -1.5\n"
+            "  LABEL : STRING = \"ok\"\n"
+            "  ENDPOINT : URL = \"https://example.com\"\n"
+            "  ROOT : PATH = \"ws\"\n"
+            "  OWNERS : LIST = [\"a\", \"b\"]\n"
+            "  REF_INT : INTEGER = MAX_RETRIES\n"
+            "END\n"
+        )
+        self.assertEqual("wellmanifest.policy/ir/v1.1", CHECK.parse(valid_typed)["schema"])
+
+        invalid_typed_cases = (
+            "ENABLED : BOOLEAN = 1",
+            "RETRIES : INTEGER = TRUE",
+            "RETRIES : INTEGER = \"1\"",
+            "RETRIES : INTEGER = 1.5",
+            "RATIO : NUMBER = \"1.5\"",
+            "RATIO : NUMBER = FALSE",
+            "LABEL : STRING = 42",
+            "ENDPOINT : URL = 123",
+            "ROOT : PATH = TRUE",
+            "OWNERS : LIST = \"a\"",
+        )
+        for field_line in invalid_typed_cases:
+            with self.subTest(field_line=field_line):
+                with self.assertRaisesRegex(CHECK.PolicyError, "POLICY-SEMANTIC-001"):
+                    CHECK.parse(
+                        f"DOCUMENT TYPED_BAD\nVERSION 1\nMODE STRICT\nSOURCE S1\n  {field_line}\nEND\n"
+                    )
+
         ir_v1 = CHECK.parse((ROOT / "examples/valid/contributing.policy").read_text(encoding="utf-8"))
         ir_v1["assertions"].append({"node": "null"})
         with self.assertRaisesRegex(CHECK.PolicyError, "null literal requires Policy IR v1.1"):

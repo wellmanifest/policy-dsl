@@ -1076,6 +1076,8 @@ def validate_ir(ir: Any) -> None:
                 ):
                     raise PolicyError("POLICY-SEMANTIC-001", "invalid block field type")
                 validate_expression(field["value"], allow_v1_1=True)
+                if field["value_type"] is not None:
+                    _validate_block_field_type(field["value_type"], field["value"])
             block_keys.append((block["kind"], block["id"]))
         if len(block_keys) != len(set(block_keys)):
             raise PolicyError("POLICY-SEMANTIC-001", "duplicate block identifier")
@@ -1136,6 +1138,38 @@ def validate_ir(ir: Any) -> None:
         transition_edges.append((transition["from"], transition["to"]))
     if len(transition_edges) != len(set(transition_edges)):
         raise PolicyError("POLICY-SEMANTIC-001", "duplicate transition")
+
+
+def _validate_block_field_type(value_type: str, expr: dict[str, Any]) -> None:
+    """Validate concrete literal/list block field expressions against declared TYPE."""
+    node = expr.get("node")
+    if node == "null":
+        return
+    if value_type == "LIST":
+        if node in {"symbol", "call"}:
+            return
+        if node != "list":
+            raise PolicyError("POLICY-SEMANTIC-001", f"block field of type LIST must be a list, got {node}")
+        return
+    if node == "literal":
+        val = expr.get("value")
+    elif node == "unary" and expr.get("operator") == "-" and isinstance(expr.get("operand"), dict) and expr["operand"].get("node") == "literal":
+        val = expr["operand"].get("value")
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            raise PolicyError("POLICY-SEMANTIC-001", f"block field of type {value_type} has invalid negated literal")
+    elif node in {"symbol", "call"}:
+        return
+    else:
+        raise PolicyError("POLICY-SEMANTIC-001", f"block field of type {value_type} does not match {node}")
+
+    if value_type == "BOOLEAN" and not isinstance(val, bool):
+        raise PolicyError("POLICY-SEMANTIC-001", "block field of type BOOLEAN requires boolean literal")
+    if value_type == "INTEGER" and (isinstance(val, bool) or not isinstance(val, int)):
+        raise PolicyError("POLICY-SEMANTIC-001", "block field of type INTEGER requires integer literal")
+    if value_type == "NUMBER" and (isinstance(val, bool) or not isinstance(val, (int, float))):
+        raise PolicyError("POLICY-SEMANTIC-001", "block field of type NUMBER requires numeric literal")
+    if value_type in {"STRING", "URL", "PATH"} and not isinstance(val, str):
+        raise PolicyError("POLICY-SEMANTIC-001", f"block field of type {value_type} requires string literal")
 
 
 def _validate_environment_name_type(environment: dict[str, Any]) -> None:
