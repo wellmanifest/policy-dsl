@@ -1,0 +1,102 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-044",
+  "summary": "Add inert service-composition Policy DSL profile for multi-stage scheduling",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-044/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "dsl-manifest.json",
+    "profiles/service-composition/reference_engine.py",
+    "profiles/service-composition/service-composition.policy",
+    "tests/test_manifest.py",
+    "tests/test_service_composition_profile.py",
+    "tests/test_validation_path.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f75d62203b63623021be0d489203724b08010588",
+    "targetBranch": "main",
+    "outcome": "Inert service-composition Policy DSL v1 profile qualifying multi-stage services, half-open UTC+IANA DST/holiday windows, handoff DAGs, partial orders, provider capacity, quote TTLs, optional product/service/insurance add-ons, and reapproval on revision or price change.",
+    "nonGoals": [
+      "No booking, payment, shipping, or policy execution authority.",
+      "No Policy DSL grammar or schema breaking changes.",
+      "No changes to tests/policy_dsl_check.py, tests/test_policy_dsl.py, or .governance/*.",
+      "No new canonical Atlas IDs."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 35,
+    "budgets": {
+      "maxImplementationFiles": 6,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Follow profiles/offer-studio pattern with pure-stdlib reference_engine.py composing tests/policy_dsl_check.py, publish exact SHA-256 digests in dsl-manifest.json, and verify all 9 Atlas r6.49 synthetic scenarios with zero skips.",
+      "components": [
+        {
+          "name": "service-composition-profile",
+          "paths": [
+            "profiles/service-composition/service-composition.policy",
+            "profiles/service-composition/reference_engine.py",
+            "tests/test_service_composition_profile.py",
+            "tests/test_validation_path.py",
+            "tests/test_manifest.py",
+            "dsl-manifest.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add profiles/service-composition/service-composition.policy and profiles/service-composition/reference_engine.py."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 tests/policy_dsl_check.py validate profiles/service-composition/service-composition.policy",
+          "PYTHONDONTWRITEBYTECODE=1 python3 tests/policy_dsl_check.py self-test"
+        ],
+        "evidence": "POLICY-CONFORMANCE-PASS and valid profile parse."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v"
+        ],
+        "evidence": "All existing and new service-composition tests pass with zero skipped tests."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "ruff check profiles/service-composition/reference_engine.py tests/test_service_composition_profile.py",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Zero ruff errors on new files and GOV-PASS."
+      }
+    ]
+  }
+}

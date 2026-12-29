@@ -87,6 +87,20 @@ class DslManifestTest(unittest.TestCase):
             "profiles/device/device.policy", manifest["conformance"]["validExamples"]
         )
 
+    def test_service_composition_profile_is_published_by_the_manifest(self):
+        manifest = json.loads((ROOT / "dsl-manifest.json").read_text(encoding="utf-8"))
+        paths = {artifact["path"] for artifact in manifest["artifacts"]}
+        expected = {
+            "profiles/service-composition/service-composition.policy",
+            "profiles/service-composition/reference_engine.py",
+            "tests/test_service_composition_profile.py",
+        }
+        self.assertTrue(expected <= paths)
+        self.assertIn(
+            "profiles/service-composition/service-composition.policy",
+            manifest["conformance"]["validExamples"],
+        )
+
     def test_dsl_standards_lock_contract_digest(self):
         manifest = json.loads((ROOT / "dsl-manifest.json").read_text(encoding="utf-8"))
         lock = manifest["standardsLock"]
