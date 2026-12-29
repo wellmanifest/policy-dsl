@@ -1,0 +1,80 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-047",
+  "summary": "Publish versioned criterion evidence PR-46.json for P-01",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-047/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-46.json",
+    "tests/test_offer_studio_profile.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "ffddb5cbcd3bf65e4ca20c9e1a5a95a99ed0acbb",
+    "targetBranch": "main",
+    "outcome": "Publish versioned, host-path-free criterion evidence docs/evidence/PR-46.json for wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce referencing independently verified PR #46 and pinned offer-studio policy/schema SHA-256 digests, without modifying manifest-pinned test files or granting acceptance/execution authority.",
+    "nonGoals": [
+      "Modifying profiles/*, schemas/*, src/*, dsl-manifest.json, or manifest-pinned test files.",
+      "Closing any other Atlas criterion or granting acceptance_granted / execution_authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Store strict JSON evidence matching wellmanifest.urg/criterion-evidence-record/v1alpha1 at docs/evidence/PR-46.json without self-referential evidence_sha256; keep tests/test_offer_studio_profile.py untouched to preserve its pin in dsl-manifest.json.",
+      "components": [
+        {
+          "name": "p-01-evidence",
+          "paths": [
+            "docs/evidence/PR-46.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/evidence/PR-46.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "docs/evidence/PR-46.json"
+      }
+    ]
+  }
+}
