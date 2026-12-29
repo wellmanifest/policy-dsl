@@ -47,13 +47,13 @@
       }
     },
     {
-      "id": "audit_compaction",
-      "name": "audit_compaction",
+      "id": "audit_policy_dsl_compaction",
+      "name": "audit_policy_dsl_compaction",
       "uri": "proc://wellmanifest-policy-dsl/audit-compaction/v1",
-      "desc": "Audit a Policy DSL source document for compaction hygiene read-only.",
+      "desc": "Audit a Policy DSL source document for compaction hygiene read-only (distinct Policy DSL contract; non-equivalent to wellmanifest-lifecycle:audit_lifecycle_compaction).",
       "effects": ["pure"],
       "runtimeRef": "tests/policy_dsl_check.py:audit_compaction",
-      "tags": ["policy-dsl", "audit", "compaction"],
+      "tags": ["policy-dsl", "audit", "compaction", "canonical-provider-policy-dsl"],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,

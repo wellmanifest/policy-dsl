@@ -74,6 +74,15 @@ class PolicyDslDockuriManifestTests(unittest.TestCase):
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
 
+        by_id = {op["id"]: op for op in ops}
+        self.assertNotIn("audit_compaction", ids)
+        self.assertIn("audit_policy_dsl_compaction", ids)
+        audit_op = by_id["audit_policy_dsl_compaction"]
+        self.assertEqual(audit_op["name"], "audit_policy_dsl_compaction")
+        self.assertEqual(audit_op["uri"], "proc://wellmanifest-policy-dsl/audit-compaction/v1")
+        self.assertEqual(audit_op["runtimeRef"], "tests/policy_dsl_check.py:audit_compaction")
+        self.assertIn("canonical-provider-policy-dsl", audit_op["tags"])
+
     def test_runtime_refs_resolve_match_signatures_and_smoke_parse(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
         resolved: dict[str, object] = {}
@@ -100,6 +109,11 @@ class PolicyDslDockuriManifestTests(unittest.TestCase):
         assert callable(parse_fn)
         ir = parse_fn(policy_src)
         self.assertIsInstance(ir, dict)
+
+        audit_fn = resolved["audit_policy_dsl_compaction"]
+        assert callable(audit_fn)
+        audit_res = audit_fn(policy_src)
+        self.assertIsInstance(audit_res, dict)
 
 
 if __name__ == "__main__":

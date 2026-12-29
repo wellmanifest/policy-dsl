@@ -1,0 +1,93 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-046",
+  "summary": "Disambiguate Policy DSL compaction audit DockURI ID",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-046/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "67124885be0494571fe9be46ef169a1753cd5a89",
+    "targetBranch": "main",
+    "outcome": "Rename Policy DSL DockURI catalog operation audit_compaction to audit_policy_dsl_compaction while preserving URI proc://wellmanifest-policy-dsl/audit-compaction/v1, runtimeRef, and zero-authority posture.",
+    "nonGoals": [
+      "Renaming Python function audit_compaction in tests/policy_dsl_check.py.",
+      "Modifying dsl-manifest.json, VERSION, or foreign worktrees (ticket-030, ticket-040).",
+      "Granting execution, auto-import, approval, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update profiles/dockuri.json and tests/test_dockuri_manifest.py to disambiguate the bare DockURI ID without changing runtime Python APIs.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Rename DockURI operation ID/name audit_compaction to audit_policy_dsl_compaction in profiles/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m json.tool profiles/dockuri.json >/dev/null"
+        ],
+        "evidence": "profiles/dockuri.json parses cleanly as strict JSON."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ruff check tests/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q",
+          "PYTHONDONTWRITEBYTECODE=1 python3 tests/policy_dsl_check.py self-test"
+        ],
+        "evidence": "Zero ruff errors, all tests pass with zero skips, and POLICY-CONFORMANCE-PASS."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS with 0 errors and 0 warnings."
+      }
+    ]
+  }
+}
