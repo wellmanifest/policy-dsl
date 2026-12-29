@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-052",
+  "summary": "Close DockURI outputSchema contracts for wellmanifest/policy-dsl",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-052/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b81667eed1f9ff5d5a15d14790ca0e509c2e5fe2",
+    "targetBranch": "main",
+    "outcome": "Close all 3 non-closed outputSchema contracts (parse_policy, audit_policy_dsl_compaction, decide_service_composition) in profiles/dockuri.json and enforce recursive schema closure plus live return-shape parity in tests/test_dockuri_manifest.py without modifying policy_dsl_check.py or reference_engine.py.",
+    "nonGoals": [
+      "Modifying tests/policy_dsl_check.py, profiles/service-composition/reference_engine.py, or operation IDs, URIs, and inputSchema contracts.",
+      "Granting execution, auto-book, dispatch, auto-import, or production authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten only outputSchema definitions in profiles/dockuri.json and extend conformance tests in tests/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "policy-dsl-dockuri-manifest",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_dockuri_manifest.py -v"
+        ],
+        "evidence": "All DockURI closure and live return-shape tests pass with zero skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check tests/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Zero ruff errors and governance gate reports GOV-PASS."
+      }
+    ]
+  }
+}

@@ -23,7 +23,87 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "dialect",
+          "language_version",
+          "document",
+          "environment",
+          "bindings",
+          "rules",
+          "assertions",
+          "states",
+          "transitions"
+        ],
+        "properties": {
+          "schema": {"type": "string", "const": "wellmanifest.policy/ir/v1"},
+          "dialect": {"type": "string"},
+          "language_version": {"type": "string"},
+          "document": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version", "language", "mode", "purpose", "policy"],
+            "properties": {
+              "name": {"type": "string"},
+              "version": {"type": ["integer", "string"]},
+              "language": {"type": ["string", "null"]},
+              "mode": {"type": "string"},
+              "purpose": {"type": "string"},
+              "policy": {"type": "string"}
+            }
+          },
+          "environment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+            }
+          }
+        }
       }
     },
     {
@@ -64,7 +144,65 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "document", "stats", "findings"],
+        "properties": {
+          "schema": {"type": "string", "const": "wellmanifest.policy/compaction-audit/v1"},
+          "document": {"type": ["string", "null"]},
+          "stats": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rules",
+              "states",
+              "transitions",
+              "templates_used",
+              "scoped_rules",
+              "state_set_transitions",
+              "findings",
+              "estimated_lines_saved"
+            ],
+            "properties": {
+              "rules": {"type": "integer"},
+              "states": {"type": "integer"},
+              "transitions": {"type": "integer"},
+              "templates_used": {"type": "integer"},
+              "scoped_rules": {"type": "integer"},
+              "state_set_transitions": {"type": "integer"},
+              "findings": {"type": "integer"},
+              "estimated_lines_saved": {"type": "integer"}
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "construct", "count", "message"],
+              "properties": {
+                "code": {"type": "string"},
+                "construct": {"type": "string"},
+                "count": {"type": "integer"},
+                "directives_per_rule": {"type": "integer"},
+                "lines_saved": {"type": "integer"},
+                "examples": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "guard": {
+                  "type": "object",
+                  "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+                },
+                "message": {"type": "string"}
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -104,7 +242,94 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "input",
+          "composition",
+          "approval",
+          "execution_authority",
+          "auto_book",
+          "policy"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "input": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "composition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "total_price",
+              "currency",
+              "dst_transition_observed",
+              "accepted_addons",
+              "declined_addons",
+              "conflicts",
+              "alternatives"
+            ],
+            "properties": {
+              "status": {"type": "string"},
+              "total_price": {"type": ["string", "number"]},
+              "currency": {"type": "string"},
+              "dst_transition_observed": {"type": "boolean"},
+              "accepted_addons": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "declined_addons": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "conflicts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+                }
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          },
+          "approval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": {"type": "string"}
+            }
+          },
+          "execution_authority": {"type": "boolean", "const": false},
+          "auto_book": {"type": "boolean", "const": false},
+          "policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["document", "version", "matched_rules", "required", "forbidden"],
+            "properties": {
+              "document": {"type": "string"},
+              "version": {"type": ["integer", "string"]},
+              "matched_rules": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "required": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "forbidden": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
       }
     }
   ]
