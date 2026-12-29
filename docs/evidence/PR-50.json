@@ -1,0 +1,28 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/policy-dsl/manifest-migration-01",
+  "repository": "wellmanifest/policy-dsl",
+  "pr_number": 50,
+  "pr_url": "https://github.com/wellmanifest/policy-dsl/pull/50",
+  "head_sha": "56eeb158fc0fbab66ee8deb66024b521e446c92b",
+  "merge_commit": "e821a2e2a50e099a84148be550676e89019d38bb",
+  "review_id": "PRR_kwDOT4mizc8AAAABhD6c1A",
+  "fixture_files": {
+    "dsl-manifest.json": "6d708e3ccb2dfd308a5d1c3f526b971216d37feb0b26634eff6adcf6a61c6b8b"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/policy-dsl/manifest-migration-01#primary:10b8a8dd234572a3",
+      "criterion_version": 1,
+      "criterion_sha256": "10b8a8dd234572a345d45794be36f42af0eb32e11df72ed9e12f6e9526a5f916",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/policy-dsl/pull/50@e821a2e2a50e099a84148be550676e89019d38bb",
+      "observed_at": "2026-12-26T09:38:25Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}

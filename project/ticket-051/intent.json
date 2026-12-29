@@ -1,0 +1,71 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-051",
+  "summary": "Publish manifest-migration-01 criterion evidence PR-50",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-051/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-50.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "180dbb716687ac4566c2e0844f2996be1bd8a45c",
+    "targetBranch": "main",
+    "outcome": "Publish manifest-migration-01 criterion evidence PR-50",
+    "nonGoals": [
+      "No code, schema, policy, or runtime changes outside the declared evidence files."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Publish exact merge-commit-pinned criterion evidence for wellmanifest/policy-dsl/manifest-migration-01.",
+      "components": [
+        {
+          "name": "integration",
+          "paths": [
+            "docs/evidence/PR-50.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base 180dbb716687ac4566c2e0844f2996be1bd8a45c; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "Governance gate and evidence blob pin verification pass."
+      }
+    ]
+  }
+}
