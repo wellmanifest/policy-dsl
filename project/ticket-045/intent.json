@@ -1,0 +1,91 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-045",
+  "summary": "Add read-only DockURI catalog manifest for Policy DSL and service composition",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-045/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "270777b64124126bf72f24b096ff8cc6ab187223",
+    "targetBranch": "main",
+    "outcome": "Declare closed read-only DockURI catalog manifest profiles/dockuri.json binding 5 pure Policy DSL and inert service-composition callables without granting execution or import authority.",
+    "nonGoals": [
+      "Modifying dsl-manifest.json, VERSION, tests/policy_dsl_check.py, or foreign worktrees (ticket-030, ticket-040).",
+      "Granting execution, auto-import, approval, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add profiles/dockuri.json under integration-owned profiles/** and verify strict JSON, secret-freedom, parameter-name parity, callable resolution, and smoke parse via tests/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add profiles/dockuri.json declaring 5 proc://wellmanifest-policy-dsl/*/v1 URIs."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check tests/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -q"
+        ],
+        "evidence": "Zero ruff errors and all tests pass with zero skips."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 tests/policy_dsl_check.py self-test"
+        ],
+        "evidence": "POLICY-CONFORMANCE-PASS."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS with 0 errors and 0 warnings."
+      }
+    ]
+  }
+}
