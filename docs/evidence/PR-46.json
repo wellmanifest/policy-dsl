@@ -1,0 +1,30 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/policy-dsl/p-01",
+  "repository": "wellmanifest/policy-dsl",
+  "pr_number": 46,
+  "pr_url": "https://github.com/wellmanifest/policy-dsl/pull/46",
+  "head_sha": "30975e529e826f39849b5f02afbfb46b5d2a6298",
+  "merge_commit": "57297997499ed28c0976a9acc8735051df4e78cd",
+  "review_id": "PRR_kwDOT4mizc8AAAABgxAKJQ",
+  "fixture_files": {
+    "profiles/offer-studio/offer-studio.policy": "75cf68be826c888f0f353370c1fec22eff14ac26c2008cc59c64de27d65d9905",
+    "schemas/offer-studio-decision.schema.json": "f289642886cb426b803e78954d84e4385b26067b970922d9bcb22393ba836c33",
+    "schemas/offer-studio-request.schema.json": "ef5e3c4c55a6e79aca0c4d80eb104f0c0af5c19a6301d9def8686e81f1a0b934"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/policy-dsl/p-01#primary:16d0e50b7ef488ce",
+      "criterion_version": 1,
+      "criterion_sha256": "16d0e50b7ef488ce92e6ba17446819649c4498cc82a5f7d61d7af6ddd0678096",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/policy-dsl/pull/46@57297997499ed28c0976a9acc8735051df4e78cd",
+      "observed_at": "2026-12-24T09:03:47Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
