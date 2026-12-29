@@ -1,0 +1,111 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-policy-dsl",
+  "repository": "https://github.com/wellmanifest/policy-dsl",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "parse_policy",
+      "name": "parse_policy",
+      "uri": "proc://wellmanifest-policy-dsl/parse-policy/v1",
+      "desc": "Parse a Policy DSL document into its typed intermediate representation without executing actions or granting authority.",
+      "effects": ["pure"],
+      "runtimeRef": "tests/policy_dsl_check.py:parse",
+      "tags": ["policy-dsl", "parse", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source"],
+        "properties": {
+          "source": {"type": "string"},
+          "force_v1_1": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_policy_ir",
+      "name": "validate_policy_ir",
+      "uri": "proc://wellmanifest-policy-dsl/validate-policy-ir/v1",
+      "desc": "Validate a parsed Policy DSL IR structure fail-closed without executing policy actions.",
+      "effects": ["pure"],
+      "runtimeRef": "tests/policy_dsl_check.py:validate_ir",
+      "tags": ["policy-dsl", "ir", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ir"],
+        "properties": {
+          "ir": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "audit_compaction",
+      "name": "audit_compaction",
+      "uri": "proc://wellmanifest-policy-dsl/audit-compaction/v1",
+      "desc": "Audit a Policy DSL source document for compaction hygiene read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "tests/policy_dsl_check.py:audit_compaction",
+      "tags": ["policy-dsl", "audit", "compaction"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source"],
+        "properties": {
+          "source": {"type": "string"},
+          "markdown": {"type": "boolean"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_service_composition_request",
+      "name": "validate_service_composition_request",
+      "uri": "proc://wellmanifest-policy-dsl/validate-service-composition-request/v1",
+      "desc": "Validate an inert service-composition request against multi-stage scheduling, capacity, and handoff contracts.",
+      "effects": ["pure"],
+      "runtimeRef": "profiles/service-composition/reference_engine.py:validate_request",
+      "tags": ["policy-dsl", "service-composition", "inert"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["request"],
+        "properties": {
+          "request": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "decide_service_composition",
+      "name": "decide_service_composition",
+      "uri": "proc://wellmanifest-policy-dsl/decide-service-composition/v1",
+      "desc": "Evaluate an inert service-composition policy decision read-only without booking, charging, or granting execution authority.",
+      "effects": ["pure"],
+      "runtimeRef": "profiles/service-composition/reference_engine.py:decide",
+      "tags": ["policy-dsl", "service-composition", "inert"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["request"],
+        "properties": {
+          "request": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
