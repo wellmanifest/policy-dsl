@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-049",
+  "summary": "Pin P-02 validation evidence to source merge",
+  "workstream": "integration",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-049/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/evidence/PR-45.json",
+    "tests/test_pr45_evidence.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f88960fbed2396ab8a6457f02c0bf7a708dda3f9",
+    "targetBranch": "main",
+    "outcome": "Repin docs/evidence/PR-45.json fixture_files['tests/test_validation_path.py'] to the exact historical blob SHA-256 at merge commit a2c506aa4987f884d441635da3915345443564f2 and add tests/test_pr45_evidence.py without modifying manifest-pinned test files or granting acceptance/execution authority.",
+    "nonGoals": [
+      "Modifying profiles/*, schemas/*, src/*, dsl-manifest.json, or tests/test_validation_path.py.",
+      "Granting acceptance_granted or execution authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Mirror wellmanifest/scope/tests/test_pr19_evidence.py to verify PR-45.json fixture hashes against git --no-replace-objects cat-file blob <merge_commit>:<path> with GIT_NO_LAZY_FETCH=1.",
+      "components": [
+        {
+          "name": "p-02-evidence-pin",
+          "paths": [
+            "docs/evidence/PR-45.json",
+            "tests/test_pr45_evidence.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -q"
+        ],
+        "evidence": "docs/evidence/PR-45.json"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "tests/test_pr45_evidence.py"
+      }
+    ]
+  }
+}
