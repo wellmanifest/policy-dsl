@@ -183,7 +183,7 @@
     {
       "path": "tests/test_manifest.py",
       "role": "parser-contract",
-      "digest": "sha256:c2692e93e11f9aca03d2911a42ffd8e6a70b65d5f38b083b543f640ab26e74fc"
+      "digest": "sha256:97d08a10820caeada6f216f61b92c5d8e5ee34bcd39f6630aec978a06f3e5751"
     },
     {
       "path": "profiles/sales/subactor-sales.policy",
@@ -384,6 +384,21 @@
       "path": "tests/test_device_profile.py",
       "role": "parser-contract",
       "digest": "sha256:978f75c69a625d0a10f1306434bd38b31efbfb98c8fc037bcec74d6932f39b57"
+    },
+    {
+      "path": "profiles/service-composition/service-composition.policy",
+      "role": "example",
+      "digest": "sha256:c6d995b40a349c3e2dc350cf9585ee39fd5ae9f4d7acfcec5728f0d168a60c4b"
+    },
+    {
+      "path": "profiles/service-composition/reference_engine.py",
+      "role": "parser-contract",
+      "digest": "sha256:89a6dd984709369fbe8470efd19a7f7278ed3a947afaf0e5b2029e52857b4996"
+    },
+    {
+      "path": "tests/test_service_composition_profile.py",
+      "role": "parser-contract",
+      "digest": "sha256:dfd66a786a23c1530fc535afa5f834c9c8e8d3fa928f1d894f7473b27be66b91"
     }
   ],
   "namespaces": [
@@ -477,7 +492,8 @@
       "python3 tests/policy_dsl_check.py validate examples/valid/registry-v1_1.policy",
       "python3 tests/policy_dsl_check.py ir examples/valid/registry-v1_1.policy --check-schema",
       "python3 tests/policy_dsl_check.py validate profiles/offer-studio/offer-studio.policy",
-      "python3 tests/policy_dsl_check.py validate profiles/device/device.policy"
+      "python3 tests/policy_dsl_check.py validate profiles/device/device.policy",
+      "python3 tests/policy_dsl_check.py validate profiles/service-composition/service-composition.policy"
     ],
     "validExamples": [
       "examples/valid/contributing.policy",
@@ -489,7 +505,8 @@
       "profiles/llm-credential/subactor-llm-credential.policy",
       "examples/valid/registry-v1_1.policy",
       "profiles/offer-studio/offer-studio.policy",
-      "profiles/device/device.policy"
+      "profiles/device/device.policy",
+      "profiles/service-composition/service-composition.policy"
     ],
     "invalidExamples": [
       "examples/invalid/shell-injection.policy",
