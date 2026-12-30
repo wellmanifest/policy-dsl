@@ -1,0 +1,854 @@
+{
+ "schema": "policy-dsl.engine-comparison/v1",
+ "engines": {
+  "zen-engine": "2.1.8",
+  "opa": "1.23.3"
+ },
+ "profiles": {
+  "device": {
+   "rules": 7,
+   "reference_verdicts": {
+    "known": {
+     "DENY": 874,
+     "ALLOW": 26,
+     "FAIL_CLOSED": 450
+    },
+    "uncertain": {
+     "UNKNOWN_INPUT": 33
+    }
+   },
+   "engines": {
+    "opa plain": {
+     "known": {
+      "cases": 1350,
+      "same": 1350,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 33,
+      "same": 0,
+      "allowed_but_refused_by_reference": [
+       "SCAN_TTL_SECONDS: missing",
+       "WINDOW_SECONDS_OBSERVED: missing",
+       "CONSENT: missing"
+      ],
+      "different": [
+       {
+        "case": "BLE_TRUST: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-SCAN-TTL"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-SCAN-TTL"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-SCAN-TTL"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-SCAN-TTL"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "CONSENT: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "CONSENT: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       }
+      ]
+     }
+    },
+    "opa guarded": {
+     "known": {
+      "cases": 1350,
+      "same": 1350,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 33,
+      "same": 33,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     }
+    },
+    "zen plain": {
+     "known": {
+      "cases": 1350,
+      "same": 1350,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 33,
+      "same": 0,
+      "allowed_but_refused_by_reference": [
+       "SCAN_TTL_SECONDS: missing",
+       "SCAN_TTL_SECONDS: null",
+       "SCAN_TTL_SECONDS: other text",
+       "SCAN_TTL_SECONDS: boolean",
+       "SCAN_TTL_SECONDS: list"
+      ],
+      "different": [
+       {
+        "case": "BLE_TRUST: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "BLE_TRUST: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": []
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "SCAN_TTL_SECONDS: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ALLOW",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "WINDOW_SECONDS_OBSERVED: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-WINDOW"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED"
+        ]
+       },
+       {
+        "case": "OPERATION_EFFECT: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "ERROR",
+        "matched": null
+       },
+       {
+        "case": "LOCAL_AUTHORITY: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "LOCAL_AUTHORITY: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-LOCAL-AUTHORITY"
+        ]
+       },
+       {
+        "case": "CONSENT: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       },
+       {
+        "case": "CONSENT: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "DENY",
+        "matched": [
+         "DEVICE-TRUST-TRUSTED",
+         "DEVICE-CONSENT"
+        ]
+       }
+      ]
+     }
+    },
+    "zen guarded": {
+     "known": {
+      "cases": 1350,
+      "same": 1350,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 33,
+      "same": 33,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     }
+    }
+   }
+  },
+  "sales": {
+   "rules": 4,
+   "reference_verdicts": {
+    "known": {
+     "NONE": 4,
+     "ELIGIBLE": 1,
+     "UNKNOWN": 8,
+     "INELIGIBLE": 3
+    },
+    "uncertain": {
+     "UNKNOWN_INPUT": 10
+    }
+   },
+   "engines": {
+    "opa plain": {
+     "known": {
+      "cases": 16,
+      "same": 16,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 10,
+      "same": 0,
+      "allowed_but_refused_by_reference": [],
+      "different": [
+       {
+        "case": "SELECTED_PLAN: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "NO_RULE",
+        "matched": []
+       },
+       {
+        "case": "SELECTED_PLAN: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "NO_RULE",
+        "matched": []
+       },
+       {
+        "case": "REQUESTED_PROMO: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       }
+      ]
+     }
+    },
+    "opa guarded": {
+     "known": {
+      "cases": 16,
+      "same": 16,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 10,
+      "same": 10,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     }
+    },
+    "zen plain": {
+     "known": {
+      "cases": 16,
+      "same": 16,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 10,
+      "same": 0,
+      "allowed_but_refused_by_reference": [],
+      "different": [
+       {
+        "case": "SELECTED_PLAN: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: null",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: other text",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "INELIGIBLE",
+        "matched": [
+         "SALES-PROMO-NOCC100-NON-BASIC"
+        ]
+       },
+       {
+        "case": "SELECTED_PLAN: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "NO_RULE",
+        "matched": []
+       },
+       {
+        "case": "REQUESTED_PROMO: missing",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: number",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: boolean",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "UNKNOWN",
+        "matched": [
+         "SALES-PROMO-UNKNOWN"
+        ]
+       },
+       {
+        "case": "REQUESTED_PROMO: list",
+        "reference": "UNKNOWN_INPUT",
+        "engine": "NO_RULE",
+        "matched": []
+       }
+      ]
+     }
+    },
+    "zen guarded": {
+     "known": {
+      "cases": 16,
+      "same": 16,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     },
+     "uncertain": {
+      "cases": 10,
+      "same": 10,
+      "allowed_but_refused_by_reference": [],
+      "different": []
+     }
+    }
+   }
+  }
+ }
+}
