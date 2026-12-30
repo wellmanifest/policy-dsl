@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-053",
+  "summary": "Compare the Policy DSL decisions with GoRules ZEN and OPA",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-053/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/analysis/policy-engine-comparison.md",
+    "docs/evidence/policy-engine-comparison.json",
+    "docs/evidence/policy_engine_comparison.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f14f2df4e705eeac8efcb7f51356efcb17fec769",
+    "targetBranch": "main",
+    "outcome": "A repeatable comparison of two Policy DSL profiles with GoRules ZEN and OPA.",
+    "nonGoals": [
+      "Replacing a reference engine.",
+      "Adding a runtime dependency.",
+      "Changing a policy or the language."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Generate the rules of both engines from the Policy IR and compare whole decisions.",
+      "components": [
+        {
+          "name": "comparison-report",
+          "paths": [
+            "docs/analysis/policy-engine-comparison.md",
+            "docs/evidence/policy-engine-comparison.json",
+            "docs/evidence/policy_engine_comparison.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Remove the three files."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python docs/evidence/policy_engine_comparison.py --opa OPA --result FILE"
+        ],
+        "evidence": "docs/evidence/policy-engine-comparison.json"
+      }
+    ]
+  }
+}
